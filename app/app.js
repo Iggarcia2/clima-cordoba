@@ -1,0 +1,217 @@
+// Clima Córdoba: lee el pronóstico combinado y el "¿llueve ahora?" que arma GitHub Actions
+// (datos/pronostico.json y datos/lluvia_ahora.json), y dibuja el radar de RainViewer.
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kmh = ms => ms == null ? null : Math.round(ms * 3.6);
+const r0 = x => x == null ? '--' : Math.round(x);
+const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+const CERCA = ['SACO', 'SMN_ESTADO CORDOBA AERO', 'SMN_ESTADO CORDOBA OBSERVATORIO'];
+let ultimaCarga = 0;
+
+// ---------- íconos ----------
+const SOL = '<circle cx="32" cy="32" r="12" fill="#ffc43d"/><g stroke="#ffc43d" stroke-width="4" stroke-linecap="round">' +
+  [0,45,90,135,180,225,270,315].map(a => {const r=a*Math.PI/180;return `<line x1="${32+19*Math.cos(r)}" y1="${32+19*Math.sin(r)}" x2="${32+25*Math.cos(r)}" y2="${32+25*Math.sin(r)}"/>`}).join('') + '</g>';
+const LUNA = '<path d="M40 12a20 20 0 1 0 12 30A16 16 0 0 1 40 12z" fill="#ffe08a"/>';
+const NUBE = (y=0, c='#e9eef5') => `<path transform="translate(0 ${y})" d="M20 50h28a11 11 0 0 0 0-22 15 15 0 0 0-28-3 10 10 0 0 0 0 25z" fill="${c}" stroke="#9fb0c8" stroke-width="1.5"/>`;
+const GOTAS = '<g stroke="#2f8cff" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="56" x2="21" y2="62"/><line x1="34" y1="56" x2="31" y2="62"/><line x1="44" y1="56" x2="41" y2="62"/></g>';
+const RAYO = '<path d="M34 50l-7 10h6l-4 9 11-13h-6l4-6z" fill="#ffc43d" stroke="#e0a100" stroke-width="1"/>';
+function icono(tipo, noche) {
+  const astro = noche ? LUNA : SOL;
+  const body = {
+    sol: astro,
+    algo: `<g transform="translate(10 -6) scale(.75)">${astro}</g>` + NUBE(2),
+    nube: NUBE(-4, '#d6dee9') ,
+    lluvia: NUBE(-8, '#c9d4e2') + GOTAS,
+    tormenta: NUBE(-10, '#aebbd0') + RAYO,
+  }[tipo];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+}
+function tipoDia(d) {
+  const p = d.prob_lluvia ?? 0;
+  if (p >= 50 && d.situacion === 'tormenta_verano') return 'tormenta';
+  if (p >= 50) return 'lluvia';
+  if (p >= 25) return 'algo';
+  return 'sol';
+}
+const nombreTipo = {sol:'Despejado', algo:'Algo nublado, poca chance de lluvia', nube:'Nublado', lluvia:'Lluvia', tormenta:'Tormentas'};
+
+// ---------- fechas ----------
+const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fechaDe = s => { const [y,m,d] = s.slice(0,10).split('-').map(Number); return new Date(y, m-1, d); };
+function nombreDia(fecha) {
+  const hoy = fechaDe(hoyLocal()), f = fechaDe(fecha), dif = Math.round((f - hoy) / 864e5);
+  if (dif === 0) return 'Hoy';
+  if (dif === 1) return 'Mañana';
+  return `${DIAS[f.getDay()]} ${f.getDate()}`;
+}
+// "2026-12-22T15:04-03:00" o "2026-12-22 15:04" -> "15:04"
+const horaDe = s => { const m = String(s||'').match(/[T ](\d{2}:\d{2})/); return m ? m[1] : ''; };
+const horasDesde = iso => { const t = Date.parse(iso); return isNaN(t) ? null : (Date.now() - t) / 36e5; };
+// hora local de Córdoba (UTC-3) de un instante ISO en UTC
+const horaCba = iso => { const t = new Date(Date.parse(iso) - 3*36e5); return `${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')}`; };
+
+// ---------- datos ----------
+async function leerJSON(nombre) {
+  if (window.DATOS_EMBEBIDOS) return window.DATOS_EMBEBIDOS[nombre];
+  const r = await fetch(`datos/${nombre}.json?t=${Date.now()}`, {cache: 'no-store'});
+  if (!r.ok) throw new Error(`${nombre}: ${r.status}`);
+  return r.json();
+}
+// METAR del aeropuerto en vivo, si el navegador lo deja leer; si no, queda el del último cálculo
+async function metarVivo() {
+  if (window.DATOS_EMBEBIDOS) return null;
+  try {
+    const c = new AbortController(); setTimeout(() => c.abort(), 6000);
+    const r = await fetch('https://aviationweather.gov/api/data/metar?ids=SACO&format=json&hours=2', {signal: c.signal});
+    if (!r.ok) return null;
+    const ms = await r.json();
+    const m = ms.sort((a, b) => (b.obsTime||0) - (a.obsTime||0))[0];
+    if (!m) return null;
+    const raw = m.rawOb || '';
+    const wx = raw.split(/\s+/).filter(t => /RA|DZ|TS|SH/.test(t) && !t.startsWith('Q')).join(' ');
+    return {nombre: 'Córdoba Aero', fuente: 'METAR', hora_utc: m.reportTime, temp: m.temp,
+      lloviendo: /RA|DZ/.test(wx) && !/^RE/.test(wx.replace('TSRA','')),
+      tormenta_o_lluvia_cerca: /TS|VC|RE/.test(wx), tiempo_presente: wx || 'sin fenómenos', reporte: raw, vivo: true};
+  } catch { return null; }
+}
+
+// ---------- pantalla ----------
+function pintarHoy(pr, ll) {
+  const est = ll?.estaciones || {};
+  const saco = est.SACO;
+  const fresco = saco && horasDesde(saco.hora_utc) != null && horasDesde(saco.hora_utc) < 1.6;
+  const horas = pr?.horas || [];
+  const ahoraH = horas[0];
+  const temp = fresco && saco.temp != null ? saco.temp : ahoraH?.temp;
+  $('temp-ahora').textContent = `${r0(temp)}°`;
+  $('temp-ahora').title = fresco ? `Medido en el aeropuerto a las ${horaCba(saco.hora_utc)}` : 'Pronóstico para esta hora';
+  const hoy = (pr?.dias || []).find(d => d.fecha === hoyLocal()) || pr?.dias?.[0];
+  $('max-min').textContent = hoy ? `Máx ${r0(hoy.tmax)}° · Mín ${r0(hoy.tmin)}° · Lluvia ${hoy.prob_lluvia ?? '--'}%` : '';
+  $('situacion').textContent = hoy?.situacion_texto ? `Tipo de día: ${hoy.situacion_texto}` : '';
+
+  // ¿llueve ahora? (estaciones de la ciudad, informadas por la estación misma)
+  const cerca = CERCA.map(k => est[k]).filter(Boolean)
+    .filter(e => { const h = e.hora_utc ? horasDesde(e.hora_utc) : null; return h == null || h < 3; });
+  const lloviendo = cerca.find(e => e.lloviendo), tormenta = cerca.find(e => e.tormenta_o_lluvia_cerca);
+  const ref = cerca.find(e => e.fuente === 'METAR') || cerca[0];
+  const cuando = e => e?.hora_utc ? horaCba(e.hora_utc) : horaDe(e?.hora_local);
+  const el = $('llueve');
+  el.classList.toggle('si', !!(lloviendo || tormenta));
+  if (lloviendo) el.textContent = `Está lloviendo en Córdoba (${lloviendo.nombre}, ${cuando(lloviendo)})`;
+  else if (tormenta) el.textContent = `Hay tormenta o lluvia cerca (${tormenta.nombre}, ${cuando(tormenta)})`;
+  else if (ref) el.textContent = `No llueve en Córdoba ahora (${ref.nombre}, ${cuando(ref)})`;
+  else el.textContent = 'No hay datos recientes de las estaciones de la ciudad. Mirá el radar.';
+
+  // aviso de lluvia en las próximas 12 horas
+  const prox = horas.slice(0, 12).find(h => (h.prob_lluvia ?? 0) >= 50);
+  const av = $('aviso');
+  if (prox && !lloviendo) { av.hidden = false; av.textContent = `Puede llover desde las ${horaDe(prox.hora)} (${prox.prob_lluvia}% de chance)`; }
+  else av.hidden = true;
+
+  const h = new Date().getHours(), noche = h < 7 || h >= 20;
+  const tipo = lloviendo ? (tormenta ? 'tormenta' : 'lluvia') : (ahoraH && ahoraH.prob_lluvia >= 50 ? 'lluvia' : hoy ? tipoDia(hoy) : 'sol');
+  $('cielo').innerHTML = icono(tipo, noche && (tipo === 'sol' || tipo === 'algo'));
+}
+
+function pintarHoras(pr) {
+  const horas = (pr?.horas || []).slice(0, 36);
+  $('horas').innerHTML = horas.length ? horas.map((h, i) => {
+    const hh = Number(horaDe(h.hora).slice(0, 2)), noche = hh < 7 || hh >= 20;
+    const p = h.prob_lluvia ?? 0;
+    return `<div class="hora${noche ? ' noche' : ''}"><small>${i === 0 ? 'Ahora' : esc(horaDe(h.hora).slice(0,2)) + ' h'}</small>` +
+      `<b>${r0(h.temp)}°</b><div class="barra-lluvia" title="${p}% de chance de lluvia"><i style="height:${Math.max(p, 2)}%"></i></div>` +
+      `<span class="prob">${p}%</span><small>${kmh(h.viento) ?? '--'} km/h</small></div>`;
+  }).join('') : '<p class="nota">El pronóstico por hora llega con la próxima actualización.</p>';
+}
+
+function pintarDias(pr) {
+  const dias = (pr?.dias || []).filter(d => d.fecha >= hoyLocal());
+  const lo = Math.min(...dias.map(d => d.tmin ?? 99)), hi = Math.max(...dias.map(d => d.tmax ?? -99)), span = Math.max(hi - lo, 1);
+  $('dias').innerHTML = dias.map(d => {
+    const t = tipoDia(d), a = ((d.tmin - lo) / span) * 100, b = ((d.tmax - lo) / span) * 100;
+    const mm = d.lluvia_mm != null && (d.prob_lluvia ?? 0) >= 25 ? `<small>${String(d.lluvia_mm).replace('.', ',')} mm</small>` : '';
+    return `<li class="dia" title="${esc(nombreTipo[t])}"><span class="nombre">${esc(nombreDia(d.fecha))}<small>${esc(d.fecha.slice(8,10) + '/' + d.fecha.slice(5,7))}</small></span>` +
+      icono(t) + `<span class="lluvia">${d.prob_lluvia ?? '--'}%${mm}</span>` +
+      `<span class="rango"><span>${r0(d.tmin)}°</span><span class="pista"><i style="left:${a}%;right:${100 - b}%"></i></span><span>${r0(d.tmax)}°</span></span>` +
+      `<span class="detalle">${esc(nombreTipo[t])} · viento ${kmh(d.viento) ?? '--'} km/h · ${esc((d.situacion_texto || '').split(' (')[0])}</span></li>`;
+  }).join('');
+}
+
+function pintarEstaciones(ll) {
+  const est = Object.entries(ll?.estaciones || {}).filter(([k]) => !k.startsWith('_'));
+  const visto = new Set();
+  const filas = est.map(([k, e]) => {
+    let estado = 'nada', txt;
+    if (e.fuente === 'SMN' ) { txt = e.posible_lluvia ? 'Posible lluvia (por temperatura y humedad)' : `Humedad ${r0(e.hum)}%`; if (e.posible_lluvia) estado = 'cerca'; }
+    else { txt = e.tiempo_presente || ''; estado = e.lloviendo ? 'si' : e.tormenta_o_lluvia_cerca ? 'cerca' : 'no'; }
+    const cuando = e.hora_utc ? horaCba(e.hora_utc) : horaDe(e.hora_local);
+    const clave = (e.nombre || k).toLowerCase() + e.fuente;
+    if (visto.has(clave)) return ''; visto.add(clave);
+    const viejo = e.antiguedad_horas > 3 ? ` · dato de hace ${Math.round(e.antiguedad_horas)} h` : '';
+    return {orden: e.fuente === 'SMN' ? 2 : 1, html: `<li class="${estado}"><span class="punto"></span><span>${esc(e.nombre)}<small>${esc(txt)} · ${esc(e.fuente)} ${esc(cuando)}${viejo}</small></span><span class="t">${e.temp != null && e.temp !== '' ? r0(Number(e.temp)) + '°' : ''}</span></li>`};
+  }).filter(Boolean).sort((a, b) => a.orden - b.orden);
+  $('estaciones').innerHTML = filas.map(f => f.html).join('') || '<li>Sin datos de estaciones por ahora.</li>';
+}
+
+async function cargar() {
+  const btn = $('recargar'); btn.classList.add('girando');
+  try {
+    const [pr, ll, vivo] = await Promise.all([leerJSON('pronostico').catch(() => null), leerJSON('lluvia_ahora').catch(() => null), metarVivo()]);
+    if (ll && vivo) ll.estaciones = {...ll.estaciones, SACO: vivo};
+    pintarHoy(pr, ll); pintarHoras(pr); pintarDias(pr); pintarEstaciones(ll);
+    $('actualizado').textContent = pr ? `Pronóstico calculado a las ${horaDe(pr.generado)} del ${pr.generado.slice(8,10)}/${pr.generado.slice(5,7)}; se recalcula cada 3 horas.` +
+      (vivo ? ' El aeropuerto se lee en vivo.' : '') : 'No se pudo leer el pronóstico. Probá actualizar.';
+    ultimaCarga = Date.now();
+  } finally { btn.classList.remove('girando'); }
+}
+
+// ---------- radar ----------
+const CBA = [-31.41, -64.19];
+let mapa, capas = [], frames = [], cuadro = 0, timer = null, jugando = true;
+function mostrar(i) {
+  if (!frames.length) return;
+  capas.forEach((c, j) => c.setOpacity(j === i ? 0.75 : 0));
+  cuadro = i; $('radar-barra').value = i;
+  $('radar-hora').textContent = new Date(frames[i].time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Cordoba'});
+}
+function animar() {
+  clearTimeout(timer);
+  if (!jugando || !frames.length) return;
+  const sig = (cuadro + 1) % frames.length;
+  timer = setTimeout(() => { mostrar(sig); animar(); }, sig === frames.length - 1 ? 1500 : 500);
+}
+async function radar() {
+  if (!window.L || window.DATOS_EMBEBIDOS) {
+    $('mapa').innerHTML = '<p class="nota" style="padding:16px">El radar se ve en la app publicada (esta vista previa no puede cargar mapas).</p>';
+    return;
+  }
+  if (!mapa) {
+    mapa = L.map('mapa', {zoomControl: true, attributionControl: true}).setView(CBA, 7);
+    const oscuro = matchMedia('(prefers-color-scheme: dark)').matches;
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${oscuro ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`,
+      {maxZoom: 12, subdomains: 'abcd', attribution: '© OpenStreetMap, © CARTO'}).addTo(mapa);
+    L.marker(CBA, {icon: L.divIcon({className: '', html: '<div class="marca-cba"></div>', iconSize: [20, 20]})}).addTo(mapa);
+  }
+  try {
+    const r = await fetch('https://api.rainviewer.com/public/weather-maps.json', {cache: 'no-store'});
+    const j = await r.json();
+    capas.forEach(c => mapa.removeLayer(c));
+    frames = j.radar?.past || [];
+    capas = frames.map(f => L.tileLayer(`${j.host}${f.path}/256/{z}/{x}/{y}/2/1_0.png`,
+      {opacity: 0, maxNativeZoom: 7, maxZoom: 12, attribution: 'Radar: <a href="https://www.rainviewer.com/">RainViewer</a> · SMN'}).addTo(mapa));
+    $('radar-barra').max = Math.max(frames.length - 1, 0);
+    mostrar(frames.length - 1); animar();
+  } catch {
+    $('radar-nota').textContent = 'No se pudo cargar el radar ahora. Probá actualizar en un rato.';
+  }
+}
+$('radar-play').addEventListener('click', () => { jugando = !jugando; $('radar-play').textContent = jugando ? 'Pausar' : 'Animar'; animar(); });
+$('radar-barra').addEventListener('input', e => { jugando = false; $('radar-play').textContent = 'Animar'; clearTimeout(timer); mostrar(Number(e.target.value)); });
+$('radar-centro').addEventListener('click', () => mapa && mapa.setView(CBA, 7));
+$('recargar').addEventListener('click', () => { cargar(); radar(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ultimaCarga > 10 * 6e4) { cargar(); radar(); } });
+
+cargar(); radar();
+if ('serviceWorker' in navigator && !window.DATOS_EMBEBIDOS) navigator.serviceWorker.register('sw.js').catch(() => {});
+}

@@ -1,0 +1,25 @@
+name: prueba-red
+# Temporal: revisa qué fuentes deja leer el navegador (CORS) y que el radar responda.
+on: [workflow_dispatch]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://aviationweather.gov/api/data/metar?ids=SACO&format=json&hours=2" \
+                   "https://api.rainviewer.com/public/weather-maps.json" \
+                   "https://api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&hourly=temperature_2m" \
+                   "https://a.basemaps.cartocdn.com/light_all/7/41/75.png"; do
+            h=$(curl -s -m 20 -D - -o body -H "Origin: https://iggarcia2.github.io" "$u" | tr -d '\r' | grep -iE '^HTTP|^access-control-allow-origin|^content-type' | tr '\n' ' ')
+            echo "::notice title=red::$u => $h"
+          done
+          j=$(curl -s https://api.rainviewer.com/public/weather-maps.json)
+          host=$(echo "$j" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d["host"])')
+          path=$(echo "$j" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d["radar"]["past"][-1]["path"], len(d["radar"]["past"]))')
+          set -- $path
+          for c in 2 4; do
+            curl -s -o t.png -w "%{http_code} %{size_download}" "$host$1/256/7/41/75/$c/1_0.png" > r.txt
+            echo "::notice title=radar::color $c frames $2 => $(cat r.txt)"
+          done
+          curl -s -o cov.png -w "%{http_code} %{size_download}" "$host/v2/coverage/0/256/7/41/75/0/0_0.png" > c.txt
+          echo "::notice title=cobertura::$(cat c.txt)"

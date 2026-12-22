@@ -23,14 +23,14 @@ PESOS = json.loads((ROOT / "resultados" / "pesos.json").read_text())
 AR = timezone(timedelta(hours=-3))
 
 
-def fetch_models():
+def fetch_models(con_horas=False):
     url = ("https://api.open-meteo.com/v1/forecast"
            f"?latitude={C.LAT}&longitude={C.LON}&hourly=temperature_2m,precipitation,wind_speed_10m,cape"
            f"&models={','.join(C.MODELS)}&wind_speed_unit=ms&timezone=GMT&past_days=1&forecast_days=7")
     d = json.loads(get(url))
     hr = d["hourly"]
     idx = pd.to_datetime(hr["time"])
-    daily = {}
+    daily, hourly = {}, {}
     for m in C.MODELS:
         cols = {v: hr.get(f"{v}_{m}") for v in ["temperature_2m", "precipitation", "wind_speed_10m", "cape"]}
         if not cols["temperature_2m"] or all(x is None for x in cols["temperature_2m"]):
@@ -40,7 +40,53 @@ def fetch_models():
                                "cape" if m == "gfs_seamless" else None).dropna(subset=["tmax"])
         if len(dd):
             daily[m] = dd
-    return daily
+            hourly[m] = df
+    return (daily, hourly) if con_horas else daily
+
+
+def hourly_blend(hourly, horas=48):
+    """Pronóstico por hora para las próximas `horas`: temperatura con los pesos y sesgos de la máxima
+    (de 11 a 19 h) o de la mínima (resto del día), viento con los de viento, y probabilidad de lluvia
+    = peso de los modelos que dan 0,2 mm o más en esa hora. Usa la tabla general (todas) a 1 día."""
+    def tabla(var):
+        return PESOS["pesos"].get(var, {}).get("1", {}).get("todas", {})
+    tmax_t, tmin_t, vto_t, llu_t = tabla("tmax"), tabla("tmin"), tabla("viento"), tabla("lluvia")
+    ahora = pd.Timestamp.now(tz="UTC").tz_localize(None).floor("h")
+    idx = pd.date_range(ahora, periods=horas, freq="h")
+    out = []
+    for t in idx:
+        local = t - pd.Timedelta(hours=3)
+        tt = tmax_t if 11 <= local.hour <= 19 else tmin_t
+        def mezcla(var, tab, sesgo=True):
+            num = den = 0.0
+            for m, df in hourly.items():
+                if m not in tab or tab[m]["peso"] <= 0 or var not in df or t not in df.index:
+                    continue
+                v = df.at[t, var]
+                if v is None or np.isnan(v):
+                    continue
+                num += tab[m]["peso"] * (v - (tab[m]["sesgo"] if sesgo else 0))
+                den += tab[m]["peso"]
+            return (num / den) if den else None
+        temp = mezcla("temperature_2m", tt)
+        viento = mezcla("wind_speed_10m", vto_t, sesgo=False)
+        num = den = 0.0
+        mm = []
+        for m, df in hourly.items():
+            if m not in llu_t or llu_t[m]["peso"] <= 0 or "precipitation" not in df or t not in df.index:
+                continue
+            v = df.at[t, "precipitation"]
+            if v is None or np.isnan(v):
+                continue
+            num += llu_t[m]["peso"] * (1.0 if v >= 0.2 else 0.0)
+            den += llu_t[m]["peso"]
+            mm.append(v)
+        out.append({"hora": local.strftime("%Y-%m-%dT%H:00"),
+                    "temp": None if temp is None else round(temp, 1),
+                    "viento": None if viento is None else round(max(viento, 0), 1),
+                    "prob_lluvia": None if not den else round(100 * num / den),
+                    "lluvia_mm": round(float(np.mean(mm)), 1) if mm else None})
+    return out
 
 
 def weighted(values, var, lead, situ, rain=False):
@@ -62,7 +108,7 @@ def weighted(values, var, lead, situ, rain=False):
 
 
 def forecast():
-    daily = fetch_models()
+    daily, hourly = fetch_models(con_horas=True)
     cons = consensus(daily)
     situ = classify(cons)
     hoy = datetime.now(AR).date()
@@ -89,8 +135,12 @@ def forecast():
         row["lluvia_mm"] = round(float(np.mean(amounts)), 1) if amounts else None
         row["lluvia_modelos"] = used
         dias.append(row)
+    try:
+        horas = hourly_blend(hourly)
+    except Exception as e:  # el pronóstico diario sigue sirviendo aunque falle el horario
+        horas, _ = [], print("horas:", e)
     return {"lugar": "Córdoba (Aeropuerto)", "generado": datetime.now(AR).isoformat(timespec="minutes"),
-            "dias": dias, "fuente": "Modelos vía Open-Meteo (CC BY 4.0), pesos según historia vs SMN"}
+            "dias": dias, "horas": horas, "fuente": "Modelos vía Open-Meteo (CC BY 4.0), pesos según historia vs SMN"}
 
 
 def rain_now():

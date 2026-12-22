@@ -1,0 +1,41 @@
+name: pagina
+# Publica la app (app/ + los últimos datos de salida/) en GitHub Pages.
+# Mientras el repositorio sea privado no hace nada: GitHub Pages en repos privados es pago.
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "src/build_site.py", ".github/workflows/pagina.yml"]
+  workflow_run:
+    workflows: [vivo]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+jobs:
+  publicar:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python src/build_site.py
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: deploy
+        uses: actions/deploy-pages@v4

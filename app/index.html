@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clima Córdoba</title>
+<meta name="claude:search" content="App de clima para Córdoba, Argentina: pronóstico propio que combina varios modelos según cuál acierta más, pronóstico por hora y por día, mapa de radar de lluvia animado y si está lloviendo ahora en las estaciones. Se instala en el teléfono y en la compu como una app.">
+<meta name="description" content="Pronóstico combinado para Córdoba, radar de lluvia y si está lloviendo ahora.">
+<meta name="theme-color" content="#1658b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clima Cba">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="hoy" class="hoy">
+  <div class="cab">
+    <h1>Córdoba</h1>
+    <button id="recargar" class="icono" aria-label="Actualizar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="ahora">
+    <div id="cielo" class="cielo" aria-hidden="true"></div>
+    <div>
+      <div id="temp-ahora" class="grande">--°</div>
+      <div id="max-min" class="maxmin">Máx -- · Mín --</div>
+    </div>
+  </div>
+  <p id="llueve" class="llueve">Buscando si llueve ahora…</p>
+  <p id="aviso" class="aviso" hidden></p>
+  <p id="situacion" class="situacion"></p>
+</header>
+
+<main>
+  <section>
+    <h2>Por hora</h2>
+    <div id="horas" class="horas scroll" tabindex="0" aria-label="Pronóstico por hora"></div>
+  </section>
+
+  <section>
+    <h2>Próximos días</h2>
+    <ol id="dias" class="dias"></ol>
+  </section>
+
+  <section>
+    <div class="titulo-radar">
+      <h2>Radar de lluvia</h2>
+      <span id="radar-hora" class="radar-hora"></span>
+    </div>
+    <div id="mapa" class="mapa" role="img" aria-label="Mapa de radar de lluvia alrededor de Córdoba"></div>
+    <div class="controles">
+      <button id="radar-play" class="boton">Pausar</button>
+      <input id="radar-barra" type="range" min="0" max="0" value="0" aria-label="Momento del radar">
+      <button id="radar-centro" class="boton">Centrar</button>
+    </div>
+    <p id="radar-nota" class="nota">Últimas 2 horas, cada 10 minutos.</p>
+  </section>
+
+  <section>
+    <h2>Estaciones</h2>
+    <ul id="estaciones" class="estaciones"></ul>
+  </section>
+
+  <section class="pie">
+    <p id="actualizado"></p>
+    <p>Pronóstico propio: combina 9 modelos (Open-Meteo, CC BY 4.0) dándole más peso al que más acertó en Córdoba en cada tipo de día, medido contra el SMN.
+    Radar: <a href="https://www.rainviewer.com/" rel="noopener">RainViewer</a> con datos del Servicio Meteorológico Nacional (CC BY 2.5 AR).
+    Estaciones: METAR (aviationweather.gov) y SMN datos abiertos. Mapa: © OpenStreetMap.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

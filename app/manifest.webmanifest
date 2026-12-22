@@ -1,0 +1,16 @@
+{
+  "name": "Clima Córdoba",
+  "short_name": "Clima Cba",
+  "description": "Pronóstico combinado para Córdoba, radar de lluvia y si está lloviendo ahora.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1658b8",
+  "theme_color": "#1658b8",
+  "icons": [
+    {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "iconos/icono-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
