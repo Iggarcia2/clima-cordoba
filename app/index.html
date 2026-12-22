@@ -24,9 +24,14 @@
 <header id="hoy" class="hoy">
   <div class="cab">
     <h1>Córdoba</h1>
+    <div class="botones">
+    <button id="ubicar" class="icono" aria-label="Usar mi ubicación" title="Usar mi ubicación">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>
+    </button>
     <button id="recargar" class="icono" aria-label="Actualizar">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+    </div>
   </div>
   <div class="ahora">
     <div id="cielo" class="cielo" aria-hidden="true"></div>
@@ -38,6 +43,7 @@
   <p id="llueve" class="llueve">Buscando si llueve ahora…</p>
   <p id="aviso" class="aviso" hidden></p>
   <p id="situacion" class="situacion"></p>
+  <p id="donde" class="situacion" hidden></p>
 </header>
 
 <main>

@@ -91,16 +91,17 @@ const RUMBOS = ['al este','al noreste','al norte','al noroeste','al oeste','al s
 const rumbo = (dx, dy) => RUMBOS[Math.round(((Math.atan2(-dy, dx) * 180 / Math.PI) + 360) % 360 / 45) % 8];
 async function radarSobreCordoba(host, cuadros) {
   if (!cuadros.length) return null;
-  const url = f => `${host}${f.path}/256/7/${CBA[0]}/${CBA[1]}/2/0_0.png`;
+  const [la, lo] = centro().map(x => x.toFixed(3));
+  const url = f => `${host}${f.path}/256/7/${la}/${lo}/2/0_0.png`;
   const ult = cuadros[cuadros.length - 1], antes = cuadros[Math.max(cuadros.length - 4, 0)];
   const [a, b, cob] = await Promise.all([leerCuadro(url(ult)), leerCuadro(url(antes)).catch(() => null),
-    leerCuadro(`${host}/v2/coverage/0/256/7/${CBA[0]}/${CBA[1]}/0/0_0.png`).catch(() => null)]);
+    leerCuadro(`${host}/v2/coverage/0/256/7/${la}/${lo}/0/0_0.png`).catch(() => null)]);
   // ¿hay radar sobre la ciudad? (centro del cuadro, unos 10 km a la redonda)
   let cubierto = 0, total = 0;
   if (cob) for (let y = 118; y <= 138; y += 2) for (let x = 118; x <= 138; x += 2) { total++; if (cob[(y * 256 + x) * 4 + 3] <= 128) cubierto++; }
   const sinCobertura = cob ? cubierto < total / 2 : false;
   const ahora = lluviaMasCercana(a, cob), previa = b && lluviaMasCercana(b, cob);
-  return {time: ult.time, ahora, sinCobertura, acercando: ahora && previa ? previa.km - ahora.km : null};
+  return {time: ult.time, ahora, sinCobertura, yo: !!miUbic, acercando: ahora && previa ? previa.km - ahora.km : null};
 }
 
 // ---------- pantalla ----------
@@ -133,19 +134,20 @@ function pintarHoy(pr, ll, rvIn) {
   const cuando = e => e?.hora_utc ? horaCba(e.hora_utc) : horaDe(e?.hora_local);
   const el = $('llueve');
   if (rv?.sinCobertura) rv = null;  // sin radar sobre Córdoba: no digo nada que no sepa
-  const rCerca = rv?.ahora, enCiudad = rCerca && rCerca.km <= 8;
+  const rCerca = rv?.ahora, enCiudad = rCerca && rCerca.km <= (rv?.yo ? 5 : 8);
+  const aca = rv?.yo ? 'donde estás' : 'sobre Córdoba', deVos = rv?.yo ? ' de vos' : '';
   const hr = rv ? new Date(rv.time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'}) : '';
   el.classList.toggle('si', !!(lloviendo || tormenta || enCiudad));
-  if (enCiudad) el.textContent = `El radar muestra lluvia sobre Córdoba (${hr})`;
+  if (enCiudad) el.textContent = `El radar muestra lluvia ${aca} (${hr})`;
   else if (lloviendo) el.textContent = `Está lloviendo en Córdoba (${lloviendo.nombre}, ${cuando(lloviendo)})`;
   else if (tormenta) el.textContent = `Hay tormenta o lluvia cerca (${tormenta.nombre}, ${cuando(tormenta)})`;
   else if (llovio) el.textContent = `No llueve ahora, pero llovió en la última hora (${llovio.nombre}, ${cuando(llovio)}).`;
   else if (ref) el.textContent = `No llueve en Córdoba ahora (${ref.nombre}, ${cuando(ref)})`;
-  else if (rv) el.textContent = `No llueve en Córdoba ahora (radar, ${hr})`;
+  else if (rv) el.textContent = `No llueve ${rv.yo ? 'donde estás' : 'en Córdoba'} ahora (radar, ${hr})`;
   else el.textContent = 'No hay datos recientes de las estaciones de la ciudad. Mirá el radar.';
   if (rv && !enCiudad) {
     const extra = !rCerca || rCerca.km > 130 ? ' El radar no ve lluvia en 130 km a la redonda.'
-      : ` Lluvia más cercana en el radar: ${Math.round(rCerca.km / 5) * 5} km ${rumbo(rCerca.dx, rCerca.dy)}` +
+      : ` Lluvia más cercana en el radar: ${Math.round(rCerca.km / 5) * 5} km ${rumbo(rCerca.dx, rCerca.dy)}${deVos}` +
         (rv.acercando > 5 ? ', acercándose.' : rv.acercando < -5 ? ', alejándose.' : '.');
     el.textContent += extra;
   }
@@ -153,7 +155,7 @@ function pintarHoy(pr, ll, rvIn) {
   // aviso de lluvia en las próximas 12 horas
   const prox = horas.slice(0, 12).find(h => (h.prob_lluvia ?? 0) >= 50);
   const av = $('aviso');
-  if (rCerca && !enCiudad && rCerca.km <= 40 && rv.acercando > 5) { av.hidden = false; av.textContent = `Se acerca lluvia: está a unos ${Math.round(rCerca.km / 5) * 5} km ${rumbo(rCerca.dx, rCerca.dy)} y viene para acá.`; }
+  if (rCerca && !enCiudad && rCerca.km <= 40 && rv.acercando > 5) { av.hidden = false; av.textContent = `Se acerca lluvia: está a unos ${Math.round(rCerca.km / 5) * 5} km ${rumbo(rCerca.dx, rCerca.dy)}${deVos} y viene para acá.`; }
   else if (prox && !lloviendo && !enCiudad) { av.hidden = false; av.textContent = `Puede llover desde las ${horaDe(prox.hora)} (${prox.prob_lluvia}% de chance)`; }
   else av.hidden = true;
 
@@ -219,6 +221,36 @@ async function cargar() {
 
 // ---------- radar ----------
 const CBA = [-31.41, -64.19];
+// Tu ubicación: centra el mapa y el control de lluvia del radar en vos. Se guarda sólo en este aparato.
+let miUbic = null, marcaYo = null;
+try { const g = JSON.parse(localStorage.getItem('ubicacion') || 'null'); if (g && Date.now() - g.t < 864e5) miUbic = g.p; } catch {}
+const centro = () => miUbic || CBA;
+const kmEntre = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
+function pintarDonde() {
+  const d = $('donde'); $('ubicar').classList.toggle('activo', !!miUbic);
+  if (!miUbic) { d.hidden = true; return; }
+  const km = kmEntre(miUbic, CBA);
+  d.hidden = false;
+  d.textContent = km > 40 ? `Estás a unos ${Math.round(km)} km de Córdoba: el radar y el mapa se centran en vos, pero el pronóstico sigue siendo el de Córdoba capital.`
+    : 'El radar y el mapa se centran en tu ubicación.';
+}
+function ubicar(pedido) {
+  if (!navigator.geolocation) { if (pedido) $('donde').hidden = false, $('donde').textContent = 'Este navegador no da la ubicación.'; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    miUbic = [p.coords.latitude, p.coords.longitude];
+    try { localStorage.setItem('ubicacion', JSON.stringify({p: miUbic, t: Date.now()})); } catch {}
+    pintarDonde();
+    if (mapa) { ponerMarcaYo(); mapa.setView(centro(), 8); }
+    radar();
+  }, () => {
+    if (pedido) { $('donde').hidden = false; $('donde').textContent = 'No pude saber dónde estás. Revisá que la app tenga permiso de ubicación.'; }
+  }, {enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 6e4});
+}
+function ponerMarcaYo() {
+  if (!mapa || !miUbic) return;
+  if (marcaYo) marcaYo.setLatLng(miUbic);
+  else marcaYo = L.marker(miUbic, {icon: L.divIcon({className: '', html: '<div class="marca-yo"></div>', iconSize: [22, 22]}), title: 'Vos'}).addTo(mapa);
+}
 let mapa, satelite, capaRadar, capas = [], frames = [], cuadro = 0, timer = null, jugando = true;
 function mostrar(i) {
   if (!frames.length) return;
@@ -238,13 +270,14 @@ async function radar() {
     return;
   }
   if (!mapa) {
-    mapa = L.map('mapa', {zoomControl: true, attributionControl: true}).setView(CBA, 7);
+    mapa = L.map('mapa', {zoomControl: true, attributionControl: true}).setView(centro(), miUbic ? 8 : 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
     satelite = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_Band13_Clean_Infrared/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',
       {opacity: 0.55, maxNativeZoom: 6, maxZoom: 12, attribution: 'Satélite: NASA GIBS / NOAA GOES'});
     capaRadar = L.layerGroup().addTo(mapa);
     L.control.layers(null, {'Lluvia (radar)': capaRadar, 'Nubes (satélite)': satelite}, {collapsed: false, position: 'topright'}).addTo(mapa);
+    ponerMarcaYo();
     L.marker(CBA, {icon: L.divIcon({className: '', html: '<div class="marca-cba"></div>', iconSize: [20, 20]})}).addTo(mapa);
   }
   try {
@@ -262,7 +295,7 @@ async function radar() {
       const nota = $('radar-nota');
       if (rv.sinCobertura) {
         if (!mapa.hasLayer(satelite)) satelite.addTo(mapa);
-        nota.innerHTML = 'El radar de Córdoba no está llegando ahora a RainViewer, así que sumé las nubes del satélite (las más blancas o de color son tormentas). ' +
+        nota.innerHTML = (rv.yo ? 'El radar de tu zona' : 'El radar de Córdoba') + ' no está llegando ahora a RainViewer, así que sumé las nubes del satélite (las más blancas o de color son tormentas). ' +
           'Podés ver el radar en la <a href="https://www.smn.gob.ar/radar" rel="noopener">página del SMN</a>.';
       } else nota.textContent = 'Últimas 2 horas, cada 10 minutos.';
     }).catch(() => {});
@@ -272,10 +305,11 @@ async function radar() {
 }
 $('radar-play').addEventListener('click', () => { jugando = !jugando; $('radar-play').textContent = jugando ? 'Pausar' : 'Animar'; animar(); });
 $('radar-barra').addEventListener('input', e => { jugando = false; $('radar-play').textContent = 'Animar'; clearTimeout(timer); mostrar(Number(e.target.value)); });
-$('radar-centro').addEventListener('click', () => mapa && mapa.setView(CBA, 7));
+$('radar-centro').addEventListener('click', () => mapa && mapa.setView(centro(), miUbic ? 8 : 7));
+$('ubicar').addEventListener('click', () => ubicar(true));
 $('recargar').addEventListener('click', () => { cargar(); radar(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ultimaCarga > 10 * 6e4) { cargar(); radar(); } });
 
-cargar(); radar();
+pintarDonde(); cargar(); radar(); ubicar(false);
 if ('serviceWorker' in navigator && !window.DATOS_EMBEBIDOS && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

@@ -72,3 +72,6 @@ main>section{background:var(--panel);border-radius:18px;padding:18px 16px;margin
 .leaflet-container{font:13px Inter,system-ui,sans-serif}
 .marca-cba{width:14px;height:14px;border-radius:50%;background:var(--alerta);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){.girando svg{animation:none}}
+.botones{display:flex;gap:8px}
+.icono.activo{background:#fff;color:var(--cielo)}
+.marca-yo{width:16px;height:16px;border-radius:50%;background:#2f86e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,134,232,.25)}
