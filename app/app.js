@@ -329,5 +329,11 @@ $('recargar').addEventListener('click', () => { cargar(); radar(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ultimaCarga > 10 * 6e4) { cargar(); radar(); } });
 
 pintarDonde(); cargar(); radar(); ubicar(false);
-if ('serviceWorker' in navigator && !window.DATOS_EMBEBIDOS && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !window.DATOS_EMBEBIDOS && location.protocol === 'https:') {
+  // cuando llega una versión nueva de la app, recargo una vez para mostrarla
+  const habia = !!navigator.serviceWorker.controller;
+  let recargada = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !recargada) { recargada = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
 }
