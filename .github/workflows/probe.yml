@@ -1,0 +1,41 @@
+name: probe-fuentes
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probar fuentes
+        run: |
+          set +e
+          h() { echo; echo "===== $1"; }
+          D=$(date -u -d yesterday +%Y%m%d)
+          h openmeteo-forecast
+          curl -s -m 60 "https://api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&hourly=temperature_2m,precipitation,wind_speed_10m&wind_speed_unit=ms&forecast_days=1&models=ecmwf_ifs025,gfs_seamless,icon_seamless,gem_seamless,jma_seamless,meteofrance_seamless,ukmo_seamless,cma_grapes_global,ecmwf_aifs025_single,bom_access_global,kma_seamless" | head -c 1500
+          h previous-runs
+          curl -s -m 60 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=2026-09-01&end_date=2026-09-01&hourly=temperature_2m,temperature_2m_previous_day1,temperature_2m_previous_day5&models=ecmwf_ifs025,gfs_seamless,icon_seamless,gem_seamless,jma_seamless,ukmo_seamless,meteofrance_seamless,ecmwf_aifs025_single,cma_grapes_global" | head -c 2500
+          h historical-forecast
+          curl -s -m 60 "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=2026-09-01&end_date=2026-09-01&hourly=temperature_2m&models=ecmwf_ifs025" | head -c 600
+          h smn-datohorario
+          curl -s -m 60 "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario$D.txt" -o dh.txt; wc -c dh.txt; head -5 dh.txt; grep -i -E "CORDOBA|RIO CUARTO|PILAR|LABOULAYE|MARCOS|VILLA DOLORES|VILLA MARIA" dh.txt | head -20
+          h smn-old-datohorario
+          curl -s -m 60 "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261001.txt" | head -c 300
+          h smn-tiempo-presente
+          curl -s -m 60 "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=tiepre/tiepre$D.txt" | head -c 300; echo
+          curl -s -m 60 "https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre" -o tp.zip; file tp.zip; unzip -p tp.zip 2>/dev/null | grep -i cordoba | head
+          h noaa-isd
+          curl -s -m 120 "https://www.ncei.noaa.gov/data/global-hourly/access/2026/87344099999.csv" -o isd.csv; wc -l isd.csv; head -2 isd.csv; tail -3 isd.csv
+          h metar
+          curl -s -m 60 "https://aviationweather.gov/api/data/metar?ids=SACO,SAOC,SAOD,SAOL,SAOM,SACE,SACP,SAOR&format=json&hours=3" | head -c 2500
+          h meteostat
+          curl -s -m 60 -o ms.gz -w "%{http_code}\n" "https://data.meteostat.net/hourly/2026/87344.csv.gz"; file ms.gz
+          curl -s -m 60 -o ms2.gz -w "%{http_code}\n" "https://bulk.meteostat.net/v2/hourly/87344.csv.gz"; file ms2.gz
+          h github-refs
+          for u in \
+            https://raw.githubusercontent.com/familygw/chusmeteo/f482fe1bc32697f075676d8c0ecdc7f1de1ff081/internal/api/ohmc.go \
+            https://raw.githubusercontent.com/D4nSosa/laboratorio-datos-meteorologicos/d3ec49bff51438cbe4aeb17d640ae4465787b2e3/docs/assets/js/live-observatory.js \
+            https://raw.githubusercontent.com/FranciscoCardo09/Meteo-Cordoba/cb7e2e154f2c7fe4d15c7537218f484eeb781d8a/env.example \
+            https://raw.githubusercontent.com/FranciscoCardo09/Meteo-Cordoba/cb7e2e154f2c7fe4d15c7537218f484eeb781d8a/backend/DATA_SETUP.md ; do
+            echo "--- $u"; curl -s -m 60 "$u" | grep -n -i -E "https?://|ohmc|endpoint|token|api" | head -40
+          done
+          h ohmc-home
+          for u in https://om.ohmc.ar/ https://ohmc.ar/ https://www.ohmc.ar/ ; do echo "--- $u"; curl -s -m 30 -L -o o.html -w "%{http_code} %{url_effective}\n" "$u"; grep -o -E "https?://[a-zA-Z0-9./_-]*(api|json|estacion|station)[a-zA-Z0-9./_?=-]*" o.html | sort -u | head -20; done
