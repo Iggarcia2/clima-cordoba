@@ -127,16 +127,39 @@ def rain_now():
             a, b = g.iloc[-2], g.iloc[-1]
             if (b["ts"] - a["ts"]) != pd.Timedelta(hours=1) or b["temp"] is None or a["temp"] is None:
                 continue
+            edad_h = (datetime.now(AR).replace(tzinfo=None) - b["ts"].to_pydatetime()).total_seconds() / 3600
             dt, dh = b["temp"] - a["temp"], (b["hum"] or 0) - (a["hum"] or 0)
             senal = dt <= regla["baja_temp_1h_max"] and dh >= regla["sube_humedad_1h_min"] and (b["hum"] or 0) >= regla["humedad_min"]
             lat, lon = C.SMN_STATIONS.get(st, (None, None))
             est[st] = {"nombre": st.title(), "fuente": "SMN", "hora_local": str(b["ts"]), "temp": b["temp"],
                        "hum": b["hum"], "cambio_temp_1h": round(dt, 1), "cambio_hum_1h": dh,
-                       "posible_lluvia": bool(senal), "lat": lat, "lon": lon}
+                       "posible_lluvia": bool(senal) if edad_h <= 3 else None,
+                       "antiguedad_horas": round(edad_h, 1), "lat": lat, "lon": lon}
+    # 3) SMN "estado del tiempo": tiempo presente en texto, se actualiza cada hora
+    try:
+        import io, unicodedata, zipfile
+        z = zipfile.ZipFile(io.BytesIO(get("https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre")))
+        txt = z.read(z.namelist()[0]).decode("latin-1")
+        plain = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().upper().strip()
+        for line in txt.splitlines():
+            f = [x.strip() for x in line.split(";")]
+            if len(f) < 4 or not any(k in plain(f[0]) for k in C.SMN_KEYWORDS):
+                continue
+            estado = f[3]
+            e = plain(estado)
+            est[f"SMN_ESTADO {plain(f[0])}"] = {
+                "nombre": f[0], "fuente": "SMN estado del tiempo", "hora_local": f"{f[1]} {f[2]}",
+                "tiempo_presente": estado, "temp": f[5] if len(f) > 5 else None,
+                "lloviendo": any(k in e for k in ["LLUVIA", "LLOVIZNA", "CHAPARRON"]),
+                "tormenta_o_lluvia_cerca": any(k in e for k in ["TORMENTA", "PRECIPITACION A LA VISTA"])}
+    except Exception as e:
+        est["_error_estado_smn"] = str(e)
     v = PESOS.get("lluvia_ahora") or {}
     return {"generado": datetime.now(AR).isoformat(timespec="minutes"), "estaciones": est,
             "confiabilidad_regla_smn": v.get("aqui"), "regla_smn": regla,
-            "nota": "METAR = lo informa el aeropuerto (más confiable). SMN = deducido de temperatura y humedad.",
+            "nota": ("METAR y SMN estado del tiempo = lo informa la estación (lo más confiable). "
+                     "SMN horario = deducido de temperatura y humedad; el SMN publica ese archivo con atraso, "
+                     "así que sólo se usa si el dato tiene 3 horas o menos."),
             "fuentes": "METAR (aviationweather.gov), SMN datos abiertos (CC BY 2.5 AR)"}
 
 
