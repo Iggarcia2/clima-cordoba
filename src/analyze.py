@@ -88,9 +88,10 @@ def fit(F, o, situ, train):
 
 def apply(F, situ, tabla, use_situ=True, rain=False):
     out = pd.Series(np.nan, index=F.index)
-    for s in set(situ.dropna()) | {"todas"}:
+    for s in (sorted(set(situ.dropna())) if use_situ else ["todas"]):
         idx = situ.index[situ == s] if use_situ else F.index
         t = tabla.get(s if use_situ else "todas") or tabla["todas"]
+        t = {m: p for m, p in t.items() if isinstance(p, dict)}
         num = pd.Series(0.0, index=idx)
         den = pd.Series(0.0, index=idx)
         for m, p in t.items():
@@ -200,6 +201,7 @@ def rain_check_validation(hourly):
     anyst = pd.Series(False, index=f0.index)
     for st in near:
         anyst |= rule(feats(st), a, b, c).fillna(False)
+    res["estaciones_cerca"] = len(near)
     res["cerca"] = dict(zip(["precision", "deteccion", "F1"], score(anyst, truth_near, test)))
     return res
 
@@ -243,8 +245,11 @@ def main():
             train, test = F.index < test0, F.index >= test0
             if var == "lluvia":
                 tabla = fit_rain(F, o, s, train)
-                p_s = rain_prob(F, s, tabla, True) >= 0.5
-                p_g = rain_prob(F, s, tabla, False) >= 0.5
+                pr_s, pr_g = rain_prob(F, s, tabla, True), rain_prob(F, s, tabla, False)
+                # umbral de probabilidad para decir "llueve": el que mejor anduvo en el entrenamiento
+                thr = max([0.2, 0.3, 0.4, 0.5, 0.6], key=lambda t: rain_scores((pr_s >= t)[train], o[train])["puntaje_CSI"])
+                tabla["umbral_prob"] = thr
+                p_s, p_g = pr_s >= thr, pr_g >= thr
                 singles = {m: rain_scores((F[m] >= RAIN_MM).where(F[m].notna())[test], o[test]) for m in F}
                 singles = {m: v for m, v in singles.items() if v["n"] >= 100}
                 mean_all = rain_scores((F.mean(axis=1) >= RAIN_MM)[test], o[test])
@@ -349,12 +354,20 @@ def write_report(resumen, ganadores, situ_counts, lluvia_ahora):
             L.append(f"- {SITUACIONES[sit]}: " + ", ".join(f"{N[m]} {v:.0f}%" for m, v in top))
     if lluvia_ahora:
         r = lluvia_ahora["regla"]
+        partes = []
+        if r["baja_temp_1h_max"] < 99:
+            partes.append(f"la temperatura baja {-r['baja_temp_1h_max']} °C o más en una hora")
+        if r["sube_humedad_1h_min"] > -99:
+            partes.append(f"la humedad sube {r['sube_humedad_1h_min']} puntos o más")
+        if r["humedad_min"] > 0:
+            partes.append(f"la humedad está en {r['humedad_min']}% o más")
         L.append("\n## ¿Está lloviendo ahora? Usando sólo temperatura y humedad de las estaciones\n")
-        L.append(f"Mejor regla encontrada: la temperatura baja al menos {-r['baja_temp_1h_max'] if r['baja_temp_1h_max'] < 99 else 0} °C en una hora, "
-                 f"la humedad sube al menos {max(r['sube_humedad_1h_min'], 0)} puntos y queda en {r['humedad_min']}% o más.\n")
+        L.append("Se probaron todas las combinaciones de baja de temperatura, suba de humedad y humedad mínima, "
+                 "con 2024-2025, y se midió la mejor en 2026 contra el tiempo presente del METAR. "
+                 "La mejor regla quedó así: " + " y ".join(partes) + ".\n")
         a, c = lluvia_ahora["aqui"], lluvia_ahora["cerca"]
         L.append(f"- En el aeropuerto: cuando la regla dice lluvia, llueve el {100*a['precision']:.0f}% de las veces; detecta el {100*a['deteccion']:.0f}% de las horas con lluvia.")
-        L.append(f"- Lluvia en el aeropuerto o tormenta cerca, mirando 3 estaciones de la ciudad: acierta el {100*c['precision']:.0f}% de las veces que avisa y detecta el {100*c['deteccion']:.0f}%.")
+        L.append(f"- Lluvia en el aeropuerto o tormenta cerca, mirando {lluvia_ahora.get('estaciones_cerca', 2)} estaciones de la ciudad: acierta el {100*c['precision']:.0f}% de las veces que avisa y detecta el {100*c['deteccion']:.0f}%.")
         L.append("- Por eso el control en vivo usa primero el tiempo presente del METAR (lo informa una persona o un sensor de lluvia) y la regla de temperatura y humedad sólo como apoyo.")
     L.append("\n## Fuentes\n")
     L.append("- Pronósticos pasados: [Open-Meteo](https://open-meteo.com/) Previous Runs API (CC BY 4.0).")

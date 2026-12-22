@@ -39,6 +39,9 @@ SMN_STATIONS = {
     "VILLA DE MARIA DEL RIO SECO": (-29.90, -63.68),
 }
 REF_STATION = "CORDOBA AERO"
+# Palabras para reconocer las estaciones de la provincia en el archivo del SMN
+SMN_KEYWORDS = ["CORDOBA", "PILAR", "RIO CUARTO", "VILLA DOLORES", "LABOULAYE", "MARCOS JUAREZ",
+                "VILLA MARIA", "AVIACION", "RIO TERCERO", "SAN FRANCISCO", "LA CUMBRE"]
 
 # Aeropuertos con METAR (tiempo presente: lluvia, tormenta)
 METAR_IDS = {"SACO": "Córdoba Aero", "SAOC": "Río Cuarto", "SAOD": "Villa Dolores",

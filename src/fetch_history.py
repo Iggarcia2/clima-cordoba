@@ -110,7 +110,7 @@ def parse_datohorario(text):
                 vals = [line[0:8], int(line[8:14]), num(14, 20), num(20, 25), num(25, 33), num(33, 38), num(38, 43)]
             except ValueError:
                 continue
-        if name.upper() not in C.SMN_STATIONS:
+        if not any(k in name.upper() for k in C.SMN_KEYWORDS):
             continue
         f = vals[0]
         out.append({"fecha": f"{f[4:8]}-{f[2:4]}-{f[0:2]}", "hora_local": vals[1], "estacion": name.upper(),

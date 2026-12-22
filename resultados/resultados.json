@@ -15,7 +15,7 @@
     },
     "promedio_simple": 1.1804078733766235,
     "mezcla_general": 1.0653481545216292,
-    "mezcla_por_situacion": 1.0500319996899021,
+    "mezcla_por_situacion": 1.0499849584267587,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -43,16 +43,16 @@
       "mae_mezcla": 0.7974783806190573
      },
      "normal_calido": {
-      "dias": 101,
+      "dias": 100,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.0594059405940597,
-      "mae_mezcla": 0.8209995768373813
+      "mae_mejor": 1.064,
+      "mae_mezcla": 0.8236728689971728
      },
      "normal_frio": {
-      "dias": 142,
+      "dias": 139,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.0661971830985917,
-      "mae_mezcla": 1.0737546000051268
+      "mae_mejor": 1.064748201438849,
+      "mae_mezcla": 1.0661959189755663
      }
     }
    },
@@ -70,7 +70,7 @@
     },
     "promedio_simple": 1.323303345959596,
     "mezcla_general": 1.19764887250384,
-    "mezcla_por_situacion": 1.192778831100658,
+    "mezcla_por_situacion": 1.1949398421981692,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -98,16 +98,16 @@
       "mae_mezcla": 1.118684208835303
      },
      "normal_calido": {
-      "dias": 101,
+      "dias": 99,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.1712871287128712,
-      "mae_mezcla": 1.0311515086392935
+      "mae_mejor": 1.1787878787878787,
+      "mae_mezcla": 1.047298623248663
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 135,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.116666666666667,
-      "mae_mezcla": 1.1309017046457672
+      "mae_mejor": 1.117777777777778,
+      "mae_mezcla": 1.131751359666176
      }
     }
    },
@@ -125,7 +125,7 @@
     },
     "promedio_simple": 1.4096940386002887,
     "mezcla_general": 1.2836463627555887,
-    "mezcla_por_situacion": 1.2772883134558943,
+    "mezcla_por_situacion": 1.2783114847897812,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -147,16 +147,16 @@
       "mae_mezcla": 1.6325133428835776
      },
      "normal_calido": {
-      "dias": 106,
+      "dias": 104,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.1575471698113209,
-      "mae_mezcla": 1.0802265093963745
+      "mae_mejor": 1.166346153846154,
+      "mae_mezcla": 1.089130022752948
      },
      "normal_frio": {
-      "dias": 144,
+      "dias": 141,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.240277777777778,
-      "mae_mezcla": 1.2619184253818192
+      "mae_mejor": 1.2425531914893617,
+      "mae_mezcla": 1.2502220912023339
      }
     }
    },
@@ -173,7 +173,7 @@
     },
     "promedio_simple": 1.5429788961038964,
     "mezcla_general": 1.3717323500874417,
-    "mezcla_por_situacion": 1.4273200559508372,
+    "mezcla_por_situacion": 1.4255296280859893,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -201,16 +201,16 @@
       "mae_mezcla": 1.1937761533685942
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 92,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.2842105263157892,
-      "mae_mezcla": 1.1548932328760773
+      "mae_mejor": 1.2891304347826087,
+      "mae_mezcla": 1.1341802842559956
      },
      "normal_frio": {
-      "dias": 140,
+      "dias": 139,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.3946153846153848,
-      "mae_mezcla": 1.4173965405283644
+      "mae_mejor": 1.3945736434108524,
+      "mae_mezcla": 1.4156038268923368
      }
     }
    },
@@ -226,7 +226,7 @@
     },
     "promedio_simple": 1.719974972943723,
     "mezcla_general": 1.691467336463598,
-    "mezcla_por_situacion": 1.6614206825781523,
+    "mezcla_por_situacion": 1.6612660761107478,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -254,16 +254,16 @@
       "mae_mezcla": 1.4292732747569756
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 93,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.478947368421053,
-      "mae_mezcla": 1.3129428549330324
+      "mae_mejor": 1.474193548387097,
+      "mae_mezcla": 1.3158671883039479
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 137,
       "mejor": "ecmwf_aifs025_single",
-      "mae_mejor": 1.7616,
-      "mae_mezcla": 1.6794465099439502
+      "mae_mejor": 1.7741935483870968,
+      "mae_mezcla": 1.6849597833516197
      }
     }
    }
@@ -283,7 +283,7 @@
     },
     "promedio_simple": 2.431408391955267,
     "mezcla_general": 1.2188868465250993,
-    "mezcla_por_situacion": 1.2191050293411225,
+    "mezcla_por_situacion": 1.2169088659338625,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -311,16 +311,16 @@
       "mae_mezcla": 1.7444958443715521
      },
      "normal_calido": {
-      "dias": 101,
-      "mejor": "gem_seamless",
-      "mae_mejor": 1.4950495049504948,
-      "mae_mezcla": 0.9929767700857632
+      "dias": 100,
+      "mejor": "icon_seamless",
+      "mae_mejor": 1.4960000000000002,
+      "mae_mezcla": 0.9893759708588399
      },
      "normal_frio": {
-      "dias": 142,
+      "dias": 139,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.6150000000000002,
-      "mae_mezcla": 1.5275257666031612
+      "mae_mejor": 1.5846715328467154,
+      "mae_mezcla": 1.5163514862839875
      }
     }
    },
@@ -336,9 +336,9 @@
      "meteofrance_seamless": 3.3494318181818183,
      "ukmo_seamless": 2.2176136363636365
     },
-    "promedio_simple": 2.5100654987373736,
+    "promedio_simple": 2.510065498737374,
     "mezcla_general": 1.2456321780295385,
-    "mezcla_por_situacion": 1.2474539850622486,
+    "mezcla_por_situacion": 1.2455678608081058,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -366,16 +366,16 @@
       "mae_mezcla": 1.8333386274599466
      },
      "normal_calido": {
-      "dias": 101,
+      "dias": 99,
       "mejor": "icon_seamless",
-      "mae_mejor": 1.416831683168317,
-      "mae_mezcla": 0.9511744087061348
+      "mae_mejor": 1.416161616161616,
+      "mae_mezcla": 0.953716473281937
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 135,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.743478260869565,
-      "mae_mezcla": 1.5567492034950128
+      "mae_mejor": 1.7214814814814814,
+      "mae_mezcla": 1.5520165148759384
      }
     }
    },
@@ -391,9 +391,9 @@
      "meteofrance_seamless": 3.465242165242165,
      "ukmo_seamless": 2.3990506329113925
     },
-    "promedio_simple": 2.5837493235930737,
+    "promedio_simple": 2.5837493235930733,
     "mezcla_general": 1.332697669744566,
-    "mezcla_por_situacion": 1.3617610804755003,
+    "mezcla_por_situacion": 1.3582028059755717,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -415,16 +415,16 @@
       "mae_mezcla": 1.3476898664055155
      },
      "normal_calido": {
-      "dias": 106,
+      "dias": 104,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.5924528301886791,
-      "mae_mezcla": 1.0529870888617756
+      "mae_mejor": 1.616346153846154,
+      "mae_mezcla": 1.042699561559601
      },
      "normal_frio": {
-      "dias": 144,
+      "dias": 141,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.7851063829787233,
-      "mae_mezcla": 1.7329105620863718
+      "mae_mejor": 1.7789855072463767,
+      "mae_mezcla": 1.7432553632903045
      }
     }
    },
@@ -441,7 +441,7 @@
     },
     "promedio_simple": 2.550128517316017,
     "mezcla_general": 1.4136883441983876,
-    "mezcla_por_situacion": 1.4434994132438277,
+    "mezcla_por_situacion": 1.4413947539590253,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -469,16 +469,16 @@
       "mae_mezcla": 1.8371756940640886
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 92,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.4736842105263157,
-      "mae_mezcla": 1.139078760484247
+      "mae_mejor": 1.4793478260869568,
+      "mae_mezcla": 1.1224821920211583
      },
      "normal_frio": {
-      "dias": 140,
+      "dias": 139,
       "mejor": "gem_seamless",
-      "mae_mejor": 2.048571428571428,
-      "mae_mezcla": 1.8345662488725971
+      "mae_mejor": 2.0611510791366903,
+      "mae_mezcla": 1.840880354474281
      }
     }
    },
@@ -494,7 +494,7 @@
     },
     "promedio_simple": 2.516912878787879,
     "mezcla_general": 1.5046323630725815,
-    "mezcla_por_situacion": 1.5295971332558684,
+    "mezcla_por_situacion": 1.5280684533936972,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -522,16 +522,16 @@
       "mae_mezcla": 2.290119981666057
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 93,
       "mejor": "gem_seamless",
-      "mae_mejor": 1.7115789473684213,
-      "mae_mezcla": 1.0313250441165613
+      "mae_mejor": 1.735483870967742,
+      "mae_mezcla": 1.003356152197944
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 137,
       "mejor": "gem_seamless",
-      "mae_mejor": 2.057246376811594,
-      "mae_mezcla": 1.960617911736248
+      "mae_mejor": 2.0562043795620437,
+      "mae_mezcla": 1.968925355328465
      }
     }
    }
@@ -549,101 +549,101 @@
      "meteofrance_seamless": 1.1103905292378684,
      "ukmo_seamless": 0.5252329373398555
     },
-    "promedio_simple": 0.673278813239963,
+    "promedio_simple": 0.6732788132399631,
     "mezcla_general": 0.4504112683310215,
-    "mezcla_por_situacion": 0.4436652842020569,
+    "mezcla_por_situacion": 0.43920118120358254,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
       "dias": 16,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.6831270128824478,
-      "mae_mezcla": 0.5878064002396826
+      "mae_mezcla": 0.5878064002396827
      },
      "lluvia": {
       "dias": 63,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.5304189435336976,
-      "mae_mezcla": 0.4534210643535116
+      "mae_mezcla": 0.4534210643535114
      },
      "frente_frio": {
       "dias": 14,
       "mejor": "gfs_seamless",
-      "mae_mejor": 0.5525429894179893,
-      "mae_mezcla": 0.47633774839726734
+      "mae_mejor": 0.5525429894179894,
+      "mae_mezcla": 0.47633774839726745
      },
      "frio": {
       "dias": 10,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.32530864197530873,
-      "mae_mezcla": 0.32926379086088514
+      "mae_mejor": 0.32530864197530884,
+      "mae_mezcla": 0.3292637908608852
      },
      "normal_calido": {
-      "dias": 101,
+      "dias": 100,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.5626401045901692,
-      "mae_mezcla": 0.4957413187587129
+      "mae_mejor": 0.5539840982286635,
+      "mae_mezcla": 0.49502146577854084
      },
      "normal_frio": {
-      "dias": 142,
+      "dias": 139,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.45455774097078444,
-      "mae_mezcla": 0.4007814629360822
+      "mae_mejor": 0.4489465425438133,
+      "mae_mezcla": 0.3923431370899172
      }
     }
    },
    "2": {
     "modelos": {
-     "cma_grapes_global": 0.6917903498050171,
-     "ecmwf_aifs025_single": 1.2787530707894157,
+     "cma_grapes_global": 0.6917903498050172,
+     "ecmwf_aifs025_single": 1.2787530707894161,
      "ecmwf_ifs025": 0.9086523237355437,
      "gem_seamless": 0.6121328969901941,
      "gfs_seamless": 0.6420586011839409,
      "icon_seamless": 0.8309765796552481,
      "jma_seamless": 1.1524828161597862,
-     "meteofrance_seamless": 1.1639307810589272,
+     "meteofrance_seamless": 1.1639307810589274,
      "ukmo_seamless": 0.5780063706817286
     },
     "promedio_simple": 0.6948885466416886,
     "mezcla_general": 0.47937958708264733,
-    "mezcla_por_situacion": 0.47355510913240867,
+    "mezcla_por_situacion": 0.4672288481384911,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
       "dias": 23,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.6673685500245046,
-      "mae_mezcla": 0.6051144372163249
+      "mae_mejor": 0.6673685500245047,
+      "mae_mezcla": 0.605114437216325
      },
      "lluvia": {
       "dias": 65,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.6281659293954377,
-      "mae_mezcla": 0.48568939740466444
+      "mae_mezcla": 0.48568939740466455
      },
      "frente_frio": {
       "dias": 13,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.5680860805860803,
-      "mae_mezcla": 0.5139023572655906
+      "mae_mezcla": 0.5139023572655905
      },
      "frio": {
       "dias": 10,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.3887037037037039,
-      "mae_mezcla": 0.3680677871245691
+      "mae_mejor": 0.38870370370370394,
+      "mae_mezcla": 0.36806778712456933
      },
      "normal_calido": {
-      "dias": 101,
+      "dias": 99,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.6153640726391479,
-      "mae_mezcla": 0.5312813264549899
+      "mae_mejor": 0.6105584833845702,
+      "mae_mezcla": 0.5318009651075724
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 135,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.47326341520392745,
-      "mae_mezcla": 0.41365220804001485
+      "mae_mejor": 0.47369237952830084,
+      "mae_mezcla": 0.40639426536646284
      }
     }
    },
@@ -657,24 +657,24 @@
      "icon_seamless": 0.8437928720824772,
      "jma_seamless": 1.187758190883191,
      "meteofrance_seamless": 1.1486778717122919,
-     "ukmo_seamless": 0.6322212470739592
+     "ukmo_seamless": 0.6322212470739591
     },
-    "promedio_simple": 0.7164183332971662,
+    "promedio_simple": 0.7164183332971663,
     "mezcla_general": 0.5067377678870773,
-    "mezcla_por_situacion": 0.5036039857471564,
+    "mezcla_por_situacion": 0.497720164955394,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
       "dias": 18,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.9432836822329578,
-      "mae_mezcla": 0.7806676206835749
+      "mae_mezcla": 0.7806676206835751
      },
      "lluvia": {
       "dias": 61,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.7086868686868686,
-      "mae_mezcla": 0.5172176403605684
+      "mae_mejor": 0.7086868686868685,
+      "mae_mezcla": 0.5172176403605683
      },
      "frente_frio": {
       "dias": 11,
@@ -683,16 +683,16 @@
       "mae_mezcla": 0.5187693389284975
      },
      "normal_calido": {
-      "dias": 106,
+      "dias": 104,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.6323924057363353,
-      "mae_mezcla": 0.533370783558832
+      "mae_mejor": 0.6291068608324044,
+      "mae_mezcla": 0.5336473524728743
      },
      "normal_frio": {
-      "dias": 144,
+      "dias": 141,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.4839808948774413,
-      "mae_mezcla": 0.4467187542269987
+      "mae_mejor": 0.4838876185717711,
+      "mae_mezcla": 0.4379588142780534
      }
     }
    },
@@ -708,15 +708,15 @@
      "ukmo_seamless": 0.6831530056826499
     },
     "promedio_simple": 0.7471807727105482,
-    "mezcla_general": 0.5425611757072736,
-    "mezcla_por_situacion": 0.5413829322688333,
+    "mezcla_general": 0.5425611757072735,
+    "mezcla_por_situacion": 0.5378889890487284,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
       "dias": 23,
       "mejor": "ukmo_seamless",
       "mae_mejor": 0.7318210459987398,
-      "mae_mezcla": 0.7536007518528965
+      "mae_mezcla": 0.7536007518528964
      },
      "lluvia": {
       "dias": 68,
@@ -728,7 +728,7 @@
       "dias": 12,
       "mejor": "gem_seamless",
       "mae_mejor": 0.6672839506172842,
-      "mae_mezcla": 0.5035790674225501
+      "mae_mezcla": 0.5035790674225499
      },
      "frio": {
       "dias": 11,
@@ -737,16 +737,16 @@
       "mae_mezcla": 0.4613095021646615
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 92,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.6908799474531739,
-      "mae_mezcla": 0.5741102065714379
+      "mae_mejor": 0.7030372645802703,
+      "mae_mezcla": 0.5746171458837986
      },
      "normal_frio": {
-      "dias": 140,
+      "dias": 139,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.5763368524132558,
-      "mae_mezcla": 0.49661870074907943
+      "mae_mejor": 0.5738445121863707,
+      "mae_mezcla": 0.4941643763170131
      }
     }
    },
@@ -755,14 +755,14 @@
      "ecmwf_aifs025_single": 1.3981121246986632,
      "ecmwf_ifs025": 1.0252645396446347,
      "gem_seamless": 0.7741056210036632,
-     "gfs_seamless": 0.8347347627086077,
+     "gfs_seamless": 0.8347347627086079,
      "icon_seamless": 0.9912735819590204,
      "jma_seamless": 1.2266418748630288,
      "ukmo_seamless": 0.8037826522703648
     },
     "promedio_simple": 0.8664711682958657,
     "mezcla_general": 0.617630033063047,
-    "mezcla_por_situacion": 0.6160767195985151,
+    "mezcla_por_situacion": 0.6141466917062498,
     "n": 352,
     "por_situacion": {
      "tormenta_verano": {
@@ -780,26 +780,26 @@
      "frente_frio": {
       "dias": 15,
       "mejor": "icon_seamless",
-      "mae_mejor": 0.7767561728395062,
-      "mae_mezcla": 0.656804833151236
+      "mae_mejor": 0.7767561728395058,
+      "mae_mezcla": 0.6568048331512362
      },
      "frio": {
       "dias": 13,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.6433256172839504,
+      "mae_mejor": 0.6433256172839505,
       "mae_mezcla": 0.5032763253433674
      },
      "normal_calido": {
-      "dias": 95,
+      "dias": 93,
       "mejor": "gem_seamless",
-      "mae_mejor": 0.7206606492075602,
-      "mae_mezcla": 0.6557194001238603
+      "mae_mejor": 0.7168387356500963,
+      "mae_mezcla": 0.6596193680670341
      },
      "normal_frio": {
-      "dias": 138,
+      "dias": 137,
       "mejor": "ukmo_seamless",
-      "mae_mejor": 0.6509230531904678,
-      "mae_mezcla": 0.5647862227753245
+      "mae_mejor": 0.6529107433821517,
+      "mae_mezcla": 0.5636565847568467
      }
     }
    }
@@ -879,17 +879,17 @@
      "n": 353
     },
     "mezcla_general": {
-     "aciertos_%": 84.13597733711048,
-     "lluvias_detectadas_%": 67.6923076923077,
-     "falsas_alarmas_%": 13.72549019607843,
-     "puntaje_CSI": 0.6111111111111112,
+     "aciertos_%": 85.8356940509915,
+     "lluvias_detectadas_%": 80.0,
+     "falsas_alarmas_%": 18.75,
+     "puntaje_CSI": 0.6753246753246753,
      "n": 353
     },
     "mezcla_por_situacion": {
-     "aciertos_%": 84.98583569405099,
-     "lluvias_detectadas_%": 76.92307692307692,
-     "falsas_alarmas_%": 18.69918699186992,
-     "puntaje_CSI": 0.6535947712418301,
+     "aciertos_%": 85.55240793201133,
+     "lluvias_detectadas_%": 80.0,
+     "falsas_alarmas_%": 19.37984496124031,
+     "puntaje_CSI": 0.6709677419354839,
      "n": 353
     }
    },
@@ -967,17 +967,17 @@
      "n": 353
     },
     "mezcla_general": {
-     "aciertos_%": 84.13597733711048,
-     "lluvias_detectadas_%": 72.3076923076923,
-     "falsas_alarmas_%": 17.54385964912281,
-     "puntaje_CSI": 0.6266666666666667,
+     "aciertos_%": 83.28611898016997,
+     "lluvias_detectadas_%": 88.46153846153847,
+     "falsas_alarmas_%": 27.67295597484277,
+     "puntaje_CSI": 0.6609195402298851,
      "n": 353
     },
     "mezcla_por_situacion": {
-     "aciertos_%": 84.70254957507082,
-     "lluvias_detectadas_%": 71.53846153846153,
-     "falsas_alarmas_%": 15.454545454545455,
-     "puntaje_CSI": 0.6326530612244898,
+     "aciertos_%": 83.56940509915015,
+     "lluvias_detectadas_%": 88.46153846153847,
+     "falsas_alarmas_%": 27.21518987341772,
+     "puntaje_CSI": 0.6647398843930635,
      "n": 353
     }
    },
@@ -1055,17 +1055,17 @@
      "n": 353
     },
     "mezcla_general": {
-     "aciertos_%": 83.85269121813032,
-     "lluvias_detectadas_%": 68.46153846153847,
-     "falsas_alarmas_%": 15.238095238095237,
-     "puntaje_CSI": 0.6095890410958904,
+     "aciertos_%": 80.16997167138811,
+     "lluvias_detectadas_%": 79.23076923076923,
+     "falsas_alarmas_%": 29.45205479452055,
+     "puntaje_CSI": 0.5953757225433526,
      "n": 353
     },
     "mezcla_por_situacion": {
-     "aciertos_%": 83.85269121813032,
-     "lluvias_detectadas_%": 68.46153846153847,
-     "falsas_alarmas_%": 15.238095238095237,
-     "puntaje_CSI": 0.6095890410958904,
+     "aciertos_%": 80.16997167138811,
+     "lluvias_detectadas_%": 79.23076923076923,
+     "falsas_alarmas_%": 29.45205479452055,
+     "puntaje_CSI": 0.5953757225433526,
      "n": 353
     }
    },
@@ -1137,16 +1137,16 @@
     },
     "mezcla_general": {
      "aciertos_%": 79.60339943342775,
-     "lluvias_detectadas_%": 66.15384615384616,
-     "falsas_alarmas_%": 24.56140350877193,
-     "puntaje_CSI": 0.5443037974683544,
+     "lluvias_detectadas_%": 76.92307692307692,
+     "falsas_alarmas_%": 29.577464788732396,
+     "puntaje_CSI": 0.5813953488372093,
      "n": 353
     },
     "mezcla_por_situacion": {
-     "aciertos_%": 78.75354107648725,
-     "lluvias_detectadas_%": 63.84615384615385,
-     "falsas_alarmas_%": 25.225225225225227,
-     "puntaje_CSI": 0.5253164556962026,
+     "aciertos_%": 79.60339943342775,
+     "lluvias_detectadas_%": 76.15384615384616,
+     "falsas_alarmas_%": 29.285714285714285,
+     "puntaje_CSI": 0.5789473684210527,
      "n": 353
     }
    },
@@ -1210,17 +1210,17 @@
      "n": 353
     },
     "mezcla_general": {
-     "aciertos_%": 79.3201133144476,
-     "lluvias_detectadas_%": 64.61538461538461,
-     "falsas_alarmas_%": 24.324324324324323,
-     "puntaje_CSI": 0.535031847133758,
+     "aciertos_%": 79.88668555240793,
+     "lluvias_detectadas_%": 75.38461538461539,
+     "falsas_alarmas_%": 28.467153284671532,
+     "puntaje_CSI": 0.5798816568047337,
      "n": 353
     },
     "mezcla_por_situacion": {
-     "aciertos_%": 79.03682719546742,
-     "lluvias_detectadas_%": 63.07692307692308,
-     "falsas_alarmas_%": 24.074074074074073,
-     "puntaje_CSI": 0.5256410256410257,
+     "aciertos_%": 78.75354107648725,
+     "lluvias_detectadas_%": 73.07692307692308,
+     "falsas_alarmas_%": 29.62962962962963,
+     "puntaje_CSI": 0.5588235294117647,
      "n": 353
     }
    }
@@ -1283,24 +1283,35 @@
     "meteofrance_seamless": 29.0,
     "ukmo_seamless": 2.0
    },
+   "viento": {
+    "cma_grapes_global": 9.0,
+    "ecmwf_aifs025_single": 5.0,
+    "ecmwf_ifs025": 9.0,
+    "gem_seamless": 14.0,
+    "gfs_seamless": 36.0,
+    "icon_seamless": 5.0,
+    "jma_seamless": 5.0,
+    "meteofrance_seamless": 23.0,
+    "ukmo_seamless": 5.0
+   },
    "normal_calido": {
     "cma_grapes_global": 13.0,
     "ecmwf_aifs025_single": 12.0,
     "ecmwf_ifs025": 11.0,
     "gem_seamless": 18.0,
-    "gfs_seamless": 6.0,
-    "icon_seamless": 17.0,
-    "jma_seamless": 11.0,
+    "gfs_seamless": 5.0,
+    "icon_seamless": 18.0,
+    "jma_seamless": 12.0,
     "meteofrance_seamless": 10.0,
     "ukmo_seamless": 12.0
    },
    "normal_frio": {
     "cma_grapes_global": 6.0,
-    "ecmwf_aifs025_single": 15.0,
+    "ecmwf_aifs025_single": 16.0,
     "ecmwf_ifs025": 11.0,
     "gem_seamless": 14.0,
-    "gfs_seamless": 18.0,
-    "icon_seamless": 17.0,
+    "gfs_seamless": 17.0,
+    "icon_seamless": 18.0,
     "jma_seamless": 9.0,
     "meteofrance_seamless": 18.0,
     "ukmo_seamless": 6.0
@@ -1362,11 +1373,22 @@
     "meteofrance_seamless": 4.0,
     "ukmo_seamless": 4.0
    },
+   "viento": {
+    "cma_grapes_global": 0.0,
+    "ecmwf_aifs025_single": 14.0,
+    "ecmwf_ifs025": 5.0,
+    "gem_seamless": 55.0,
+    "gfs_seamless": 0.0,
+    "icon_seamless": 23.0,
+    "jma_seamless": 0.0,
+    "meteofrance_seamless": 0.0,
+    "ukmo_seamless": 5.0
+   },
    "normal_calido": {
     "cma_grapes_global": 2.0,
     "ecmwf_aifs025_single": 3.0,
     "ecmwf_ifs025": 11.0,
-    "gem_seamless": 41.0,
+    "gem_seamless": 40.0,
     "gfs_seamless": 3.0,
     "icon_seamless": 22.0,
     "jma_seamless": 7.0,
@@ -1374,15 +1396,15 @@
     "ukmo_seamless": 14.0
    },
    "normal_frio": {
-    "cma_grapes_global": 4.0,
+    "cma_grapes_global": 5.0,
     "ecmwf_aifs025_single": 3.0,
     "ecmwf_ifs025": 7.0,
-    "gem_seamless": 43.0,
+    "gem_seamless": 42.0,
     "gfs_seamless": 3.0,
     "icon_seamless": 22.0,
     "jma_seamless": 10.0,
-    "meteofrance_seamless": 3.0,
-    "ukmo_seamless": 9.0
+    "meteofrance_seamless": 4.0,
+    "ukmo_seamless": 10.0
    }
   },
   "viento": {
@@ -1441,13 +1463,24 @@
     "meteofrance_seamless": 0.0,
     "ukmo_seamless": 4.0
    },
+   "viento": {
+    "cma_grapes_global": 9.0,
+    "ecmwf_aifs025_single": 0.0,
+    "ecmwf_ifs025": 5.0,
+    "gem_seamless": 64.0,
+    "gfs_seamless": 14.0,
+    "icon_seamless": 0.0,
+    "jma_seamless": 0.0,
+    "meteofrance_seamless": 0.0,
+    "ukmo_seamless": 9.0
+   },
    "normal_calido": {
-    "cma_grapes_global": 22.0,
+    "cma_grapes_global": 23.0,
     "ecmwf_aifs025_single": 1.0,
     "ecmwf_ifs025": 5.0,
-    "gem_seamless": 26.0,
+    "gem_seamless": 24.0,
     "gfs_seamless": 11.0,
-    "icon_seamless": 18.0,
+    "icon_seamless": 19.0,
     "jma_seamless": 6.0,
     "meteofrance_seamless": 0.0,
     "ukmo_seamless": 10.0
@@ -1520,38 +1553,49 @@
     "meteofrance_seamless": 98.0,
     "ukmo_seamless": 23.0
    },
+   "viento": {
+    "cma_grapes_global": 82.0,
+    "ecmwf_aifs025_single": 41.0,
+    "ecmwf_ifs025": 95.0,
+    "gem_seamless": 91.0,
+    "gfs_seamless": 95.0,
+    "icon_seamless": 95.0,
+    "jma_seamless": 91.0,
+    "meteofrance_seamless": 95.0,
+    "ukmo_seamless": 50.0
+   },
    "normal_calido": {
     "cma_grapes_global": 72.0,
-    "ecmwf_aifs025_single": 49.0,
-    "ecmwf_ifs025": 74.0,
-    "gem_seamless": 79.0,
-    "gfs_seamless": 77.0,
-    "icon_seamless": 80.0,
+    "ecmwf_aifs025_single": 48.0,
+    "ecmwf_ifs025": 73.0,
+    "gem_seamless": 78.0,
+    "gfs_seamless": 76.0,
+    "icon_seamless": 79.0,
     "jma_seamless": 81.0,
-    "meteofrance_seamless": 79.0,
-    "ukmo_seamless": 56.0
+    "meteofrance_seamless": 78.0,
+    "ukmo_seamless": 55.0
    },
    "normal_frio": {
     "cma_grapes_global": 81.0,
-    "ecmwf_aifs025_single": 60.0,
+    "ecmwf_aifs025_single": 61.0,
     "ecmwf_ifs025": 85.0,
     "gem_seamless": 87.0,
     "gfs_seamless": 85.0,
-    "icon_seamless": 86.0,
-    "jma_seamless": 85.0,
+    "icon_seamless": 85.0,
+    "jma_seamless": 84.0,
     "meteofrance_seamless": 84.0,
     "ukmo_seamless": 43.0
    }
   }
  },
  "dias_por_situacion": {
-  "normal_frio": 411,
-  "normal_calido": 302,
+  "normal_frio": 399,
+  "normal_calido": 293,
   "lluvia": 163,
   "tormenta_verano": 58,
   "frente_frio": 54,
   "frio": 48,
   "calor": 47,
-  "viento": 1
+  "viento": 22
  }
 }

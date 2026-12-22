@@ -83,6 +83,8 @@ def forecast():
         vals = {m: d["lluvia"].get(fecha, np.nan) for m, d in daily.items()}
         p, used = weighted(vals, "lluvia", L, s, rain=True)
         row["prob_lluvia"] = None if p is None else round(100 * p)
+        umbral = PESOS["pesos"].get("lluvia", {}).get(str(L), {}).get("umbral_prob", 0.5)
+        row["va_a_llover"] = None if p is None else bool(p >= umbral)
         amounts = [vals[m] for m in (used if isinstance(used, list) else vals) if not np.isnan(vals[m])]
         row["lluvia_mm"] = round(float(np.mean(amounts)), 1) if amounts else None
         row["lluvia_modelos"] = used

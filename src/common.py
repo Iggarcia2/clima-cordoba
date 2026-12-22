@@ -8,7 +8,7 @@ SITUACIONES = {
     "frente_frio": "Entrada de frente frío (la máxima baja 5 °C o más)",
     "calor": "Calor fuerte (máxima de 34 °C o más)",
     "frio": "Frío o helada (mínima de 3 °C o menos)",
-    "viento": "Día ventoso (viento medio de 5,5 m/s o más, unos 20 km/h)",
+    "viento": "Día ventoso (viento medio de 4,5 m/s o más, unos 16 km/h)",
     "normal_calido": "Día común de la época cálida (oct-mar)",
     "normal_frio": "Día común de la época fría (abr-sep)",
 }
@@ -54,7 +54,7 @@ def classify(cons):
     cape = cons["cape"] if "cape" in cons else pd.Series(np.nan, index=cons.index)
     s = np.where(calido, "normal_calido", "normal_frio").astype(object)
     rules = [  # de menor a mayor prioridad (la última que se cumple gana)
-        ("viento", cons["viento"] >= 5.5),
+        ("viento", cons["viento"] >= 4.5),
         ("frio", cons["tmin"] <= 3),
         ("calor", cons["tmax"] >= 34),
         ("frente_frio", cons["dtmax"] <= -5),
