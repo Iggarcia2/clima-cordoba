@@ -311,7 +311,7 @@ async function radar() {
       const nota = $('radar-nota');
       if (rv.sinCobertura) {
         if (!mapa.hasLayer(satelite)) satelite.addTo(mapa);
-        nota.innerHTML = (rv.yo ? 'El radar de tu zona' : 'El radar de Córdoba') + ' no está llegando ahora a RainViewer, así que muestro el satélite de las últimas 2 horas: lo blanco son nubes, y lo amarillo, rojo o verde, nubes de tormenta. ' +
+        nota.innerHTML = (rv.yo ? 'El radar de tu zona' : 'El radar de Córdoba') + ' no está llegando ahora a RainViewer, así que muestro el satélite de las últimas 2 horas (llega con 1 hora de atraso): lo blanco son nubes, y lo amarillo, rojo o verde, nubes de tormenta. ' +
           'El radar de Córdoba lo podés ver en la <a href="https://www.smn.gob.ar/radar" rel="noopener">página del SMN</a>.';
       } else nota.textContent = 'Últimas 2 horas, cada 10 minutos.';
       mostrar(cuadro);
