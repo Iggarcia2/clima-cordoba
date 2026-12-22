@@ -44,67 +44,68 @@ def fetch_models(con_horas=False):
     return (daily, hourly) if con_horas else daily
 
 
-def hourly_blend(hourly, horas=48):
-    """Pronóstico por hora para las próximas `horas`: temperatura con los pesos y sesgos de la máxima
-    (de 11 a 19 h) o de la mínima (resto del día), viento con los de viento, y probabilidad de lluvia
-    = peso de los modelos que dan 0,2 mm o más en esa hora. Usa la tabla general (todas) a 1 día."""
+def hourly_blend(hourly, dias, horas=48):
+    """Pronóstico por hora para las próximas `horas`.
+    Temperatura: la forma del día sale del promedio pesado de los modelos y se estira para que la
+    máxima y la mínima de cada día coincidan con las del pronóstico combinado diario (`dias`).
+    Viento: promedio pesado. Lluvia: probabilidad = peso de los modelos que dan 0,2 mm o más en esa hora."""
     def tabla(var):
         return PESOS["pesos"].get(var, {}).get("1", {}).get("todas", {})
-    tmax_t, tmin_t, vto_t, llu_t = tabla("tmax"), tabla("tmin"), tabla("viento"), tabla("lluvia")
-    ahora = pd.Timestamp.now(tz="UTC").tz_localize(None).floor("h")
-    idx = pd.date_range(ahora, periods=horas, freq="h")
-    out = []
-    for t in idx:
-        local = t - pd.Timedelta(hours=3)
-        tt = tmax_t if 11 <= local.hour <= 19 else tmin_t
-        def mezcla(var, tab, sesgo=True):
-            num = den = 0.0
-            for m, df in hourly.items():
-                if m not in tab or tab[m]["peso"] <= 0 or var not in df or t not in df.index:
-                    continue
-                v = df.at[t, var]
-                if v is None or np.isnan(v):
-                    continue
-                num += tab[m]["peso"] * (v - (tab[m]["sesgo"] if sesgo else 0))
-                den += tab[m]["peso"]
-            return (num / den) if den else None
-        temp = mezcla("temperature_2m", tt)
-        viento = mezcla("wind_speed_10m", vto_t, sesgo=False)
-        num = den = 0.0
-        mm = []
+    tt, vto_t, llu_t = tabla("tmax"), tabla("viento"), tabla("lluvia")
+
+    def serie(var, tab):
+        num = den = None
         for m, df in hourly.items():
-            if m not in llu_t or llu_t[m]["peso"] <= 0 or "precipitation" not in df or t not in df.index:
+            if m not in tab or tab[m]["peso"] <= 0 or var not in df:
                 continue
-            v = df.at[t, "precipitation"]
-            if v is None or np.isnan(v):
-                continue
-            num += llu_t[m]["peso"] * (1.0 if v >= 0.2 else 0.0)
-            den += llu_t[m]["peso"]
-            mm.append(v)
-        out.append({"hora": local.strftime("%Y-%m-%dT%H:00"),
-                    "temp": None if temp is None else round(temp, 1),
-                    "viento": None if viento is None else round(max(viento, 0), 1),
-                    "prob_lluvia": None if not den else round(100 * num / den),
-                    "lluvia_mm": round(float(np.mean(mm)), 1) if mm else None})
-    return out
+            v = df[var]
+            w = v.notna() * tab[m]["peso"]
+            num = v.fillna(0) * w if num is None else num.add(v.fillna(0) * w, fill_value=0)
+            den = w if den is None else den.add(w, fill_value=0)
+        return None if num is None else (num / den.where(den > 0))
 
-
-def weighted(values, var, lead, situ, rain=False):
-    p = PESOS["pesos"].get(var, {}).get(str(lead), {})
-    t = p.get(situ) or p.get("todas") or {}
-    num = den = 0.0
-    used = []
-    for m, v in values.items():
-        if m not in t or t[m]["peso"] <= 0 or v is None or np.isnan(v):
+    temp = serie("temperature_2m", tt)
+    viento = serie("wind_speed_10m", vto_t)
+    llueve = {m: (df["precipitation"] >= 0.2).astype(float).where(df["precipitation"].notna())
+              for m, df in hourly.items() if "precipitation" in df}
+    num = den = None
+    mm = []
+    for m, v in llueve.items():
+        if m not in llu_t or llu_t[m]["peso"] <= 0:
             continue
-        x = (1.0 if v >= PESOS["umbral_lluvia_mm"] else 0.0) if rain else v - t[m]["sesgo"]
-        num += t[m]["peso"] * x
-        den += t[m]["peso"]
-        used.append(m)
-    if den == 0:
-        vals = [v for v in values.values() if v is not None and not np.isnan(v)]
-        return (float(np.mean(vals)) if vals else None), "promedio"
-    return num / den, used
+        w = v.notna() * llu_t[m]["peso"]
+        num = v.fillna(0) * w if num is None else num.add(v.fillna(0) * w, fill_value=0)
+        den = w if den is None else den.add(w, fill_value=0)
+        mm.append(hourly[m]["precipitation"])
+    prob = None if num is None else 100 * num / den.where(den > 0)
+    mm = pd.concat(mm, axis=1).mean(axis=1) if mm else None
+
+    # estirar la temperatura de cada día local a la máxima y mínima combinadas
+    if temp is not None:
+        fechas = (temp.index - pd.Timedelta(hours=3)).date
+        objetivo = {d["fecha"]: (d["tmin"], d["tmax"]) for d in dias if d.get("tmin") is not None and d.get("tmax") is not None}
+        ajustada = temp.copy()
+        for f in set(fechas):
+            sel = fechas == f
+            lo_hi = objetivo.get(str(f))
+            x = temp[sel]
+            if lo_hi is None or x.notna().sum() < 20 or x.max() - x.min() < 0.5:
+                continue
+            lo, hi = lo_hi
+            ajustada[sel] = lo + (x - x.min()) / (x.max() - x.min()) * (hi - lo)
+        temp = ajustada
+
+    ahora = pd.Timestamp.now(tz="UTC").tz_localize(None).floor("h")
+    out = []
+    for t in pd.date_range(ahora, periods=horas, freq="h"):
+        g = lambda s: None if s is None or t not in s.index or pd.isna(s.at[t]) else float(s.at[t])
+        tv, vv, pv, mv = g(temp), g(viento), g(prob), g(mm)
+        out.append({"hora": (t - pd.Timedelta(hours=3)).strftime("%Y-%m-%dT%H:00"),
+                    "temp": None if tv is None else round(tv, 1),
+                    "viento": None if vv is None else round(max(vv, 0), 1),
+                    "prob_lluvia": None if pv is None else round(pv),
+                    "lluvia_mm": None if mv is None else round(mv, 1)})
+    return out
 
 
 def forecast():
@@ -136,7 +137,7 @@ def forecast():
         row["lluvia_modelos"] = used
         dias.append(row)
     try:
-        horas = hourly_blend(hourly)
+        horas = hourly_blend(hourly, dias)
     except Exception as e:  # el pronóstico diario sigue sirviendo aunque falle el horario
         horas, _ = [], print("horas:", e)
     return {"lugar": "Córdoba (Aeropuerto)", "generado": datetime.now(AR).isoformat(timespec="minutes"),
