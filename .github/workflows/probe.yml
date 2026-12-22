@@ -4,27 +4,24 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probar fuentes 3
+      - name: Probar fuentes 4
         run: |
           set +e
           h() { echo; echo "===== $1"; }
-          h meteostat-fuentes
-          for y in 2024 2025 2026; do curl -s -m 60 "https://data.meteostat.net/hourly/$y/87344.csv.gz" | gunzip > ms$y.csv; echo "$y rows $(wc -l < ms$y.csv)"; python3 - ms$y.csv <<'PY'
-          import csv,sys,collections
-          r=list(csv.DictReader(open(sys.argv[1])))
-          for k in ['temp_source','prcp_source','coco_source','wpgt_source']:
-              print(k, collections.Counter(x[k] for x in r).most_common(6))
-          print('prcp>0 obs', sum(1 for x in r if x['prcp'] not in ('','0.0') and x['prcp_source'] not in ('dwd_mosmix','')))
+          h ghcnd
+          for s in AR000087344 AR000087345 AR000087328 AR000087453 AR000087534; do curl -s -m 120 "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/$s.csv" -o $s.csv -w "$s %{http_code} %{size_download}\n"; done
+          python3 - <<'PY'
+          import csv
+          for s in ['AR000087344','AR000087345']:
+              try:
+                  r=[x for x in csv.DictReader(open(s+'.csv')) if x['DATE']>='2024-01-01']
+                  print(s,'dias 2024+', len(r), 'PRCP', sum(1 for x in r if x.get('PRCP','').strip()), 'TMAX', sum(1 for x in r if x.get('TMAX','').strip()), 'ultimo', r[-1]['DATE'] if r else None)
+                  print(list(r[0].keys())[:30]); print(r[-1])
+              except Exception as e: print(s, e)
           PY
-          done
-          h ghcnh
-          for u in "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_ARM00087344_2026.psv" "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-station/GHCNh_ARM00087344_por.psv" "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv"; do echo "--- $u"; curl -s -m 120 -L "$u" -o g.txt -w "%{http_code} %{size_download}\n"; head -c 700 g.txt; echo; grep -i cordoba g.txt | head -5; done
-          h ohmc-js
-          curl -s -m 60 "https://estaciones-fe.ohmc.ar/assets/index-ChMCwDJ_.js" -o i.js; wc -c i.js; grep -o -E '.{60}(fetch\(|baseURL|/api/|axios).{120}' i.js | head -20; grep -o -E 'https?://[A-Za-z0-9._/-]+' i.js | sort -u | head -30
-          h ohmc-yaku-csv
-          curl -s -m 30 "https://yaku.ohmc.ar/public/wrf/datos-meteo/2026_12/" | grep -o 'href="[^"]*"' | head -15
-          h previous-runs-inicio
-          for m in ecmwf_ifs025 ecmwf_aifs025_single gfs_seamless icon_seamless gem_seamless jma_seamless ukmo_seamless meteofrance_seamless cma_grapes_global; do
-            for d in 2023-06-01 2024-01-15 2024-07-01 2025-01-15; do n=$(curl -s -m 60 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=$d&end_date=$d&hourly=temperature_2m_previous_day1&models=$m" | python3 -c "import json,sys; d=json.load(sys.stdin); print(sum(x is not None for x in list(d.get('hourly',{}).values())[-1]) if 'hourly' in d else d.get('reason','?')[:60])"); echo "$m $d $n"; done; done
-          h previous-runs-cape
-          curl -s -m 60 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=2025-01-15&end_date=2025-01-15&hourly=cape_previous_day1,wind_gusts_10m_previous_day1,relative_humidity_2m_previous_day1&models=gfs_seamless" | head -c 600
+          h ghcnh-list
+          curl -s -m 120 "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv" | grep -E ",8734[0-9],|SACO|TARAVELLA|PAJAS" | head
+          h iem-asos
+          curl -s -m 120 "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=SACO&data=tmpc&data=wxcodes&data=sknt&data=gust&data=p01m&year1=2025&month1=1&day1=10&year2=2025&month2=1&day2=12&tz=Etc/UTC&format=onlycomma&missing=empty&trace=T" | head -30
+          h yaku
+          curl -s -m 30 "https://yaku.ohmc.ar/public/wrf/datos-meteo/2026_12/01/" | grep -o 'href="[^"?]*"' | head -20
