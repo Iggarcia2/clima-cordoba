@@ -1,33 +1,67 @@
 name: historia
-# Baja la historia (pronósticos pasados + mediciones) y/o la analiza.
+# Baja la historia en tandas paralelas (pronósticos pasados + mediciones), la normaliza y la analiza.
 on:
   workflow_dispatch:
     inputs:
       paso:
-        description: "bajar, analizar o todo"
+        description: "todo (bajar y analizar) o analizar (usa lo ya guardado)"
         default: "todo"
 permissions:
   contents: write
 jobs:
-  historia:
+  bajar:
+    if: inputs.paso != 'analizar'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        tanda:
+          - "--solo smn"
+          - "--solo metar,ghcnh"
+          - "--solo openmeteo --modelos ecmwf_ifs025,ecmwf_aifs025_single"
+          - "--solo openmeteo --modelos gfs_seamless,icon_seamless"
+          - "--solo openmeteo --modelos gem_seamless,jma_seamless"
+          - "--solo openmeteo --modelos ukmo_seamless,meteofrance_seamless"
+          - "--solo openmeteo --modelos cma_grapes_global"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
-      - name: Bajar historia
+      - run: python src/fetch_history.py ${{ matrix.tanda }}
+      - name: Nombre de la tanda
+        id: n
+        run: echo "n=$(echo '${{ matrix.tanda }}' | tr -c 'a-z0-9' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historia-${{ steps.n.outputs.n }}
+          path: data/historia/
+  analizar:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
         if: inputs.paso != 'analizar'
-        run: python src/fetch_history.py
-      - name: Normalizar y analizar
-        if: inputs.paso != 'bajar'
-        run: python src/pipeline.py --sin-bajar
+        with:
+          pattern: historia-*
+          path: data/historia/
+          merge-multiple: true
+      - run: ls -la data/historia/
+      - run: python src/pipeline.py --sin-bajar
       - name: Guardar resultados
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data resultados 2>/dev/null || true
+          git add data resultados || true
           git commit -m "Historia: datos y análisis ($(date -u +%F))" || echo "sin cambios"
           git pull --rebase -q && git push

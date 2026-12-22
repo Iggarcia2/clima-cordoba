@@ -38,8 +38,10 @@ def get(url, tries=4, timeout=120):
 OM_VARS = ["temperature_2m", "precipitation", "wind_speed_10m"]
 
 
-def fetch_openmeteo(hasta):
+def fetch_openmeteo(hasta, only=None):
     for model in C.MODELS:
+        if only and model not in only:
+            continue
         path = OUT / f"openmeteo_{model}.csv.gz"
         cols = [f"{v}_previous_day{l}" for v in OM_VARS for l in C.LEADS]
         if model == "gfs_seamless":
@@ -47,18 +49,20 @@ def fetch_openmeteo(hasta):
         rows = {}
         start = C.HIST_START
         while start <= hasta:
-            end = min(date(start.year, 12, 31), hasta)
+            qm = ((start.month - 1) // 3 + 1) * 3  # último mes del trimestre
+            nxt = date(start.year + (qm == 12), qm % 12 + 1, 1)
+            end = min(nxt - timedelta(days=1), hasta)
             url = ("https://previous-runs-api.open-meteo.com/v1/forecast"
                    f"?latitude={C.LAT}&longitude={C.LON}&start_date={start}&end_date={end}"
                    f"&hourly={','.join(cols)}&models={model}&wind_speed_unit=ms&timezone=GMT")
             d = None
-            for attempt in range(6):
+            for attempt in range(8):
                 try:
                     d = json.loads(get(url))
                     break
                 except Exception as e:
                     print(f"  {model} {start}: reintento {attempt+1} ({e})", flush=True)
-                    time.sleep(30 * (attempt + 1))
+                    time.sleep(20 * (attempt + 1))
             try:
                 hr = d["hourly"]
                 keys = [k for k in hr if k != "time"]
@@ -196,6 +200,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--hasta", default=str(date.today() - timedelta(days=2)))
     ap.add_argument("--solo", default="openmeteo,smn,ghcnh,metar")
+    ap.add_argument("--modelos", default="", help="lista separada por comas; vacío = todos")
     a = ap.parse_args()
     hasta = date.fromisoformat(a.hasta)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -208,4 +213,4 @@ if __name__ == "__main__":
     if "smn" in a.solo:
         fetch_smn(hasta)
     if "openmeteo" in a.solo:
-        fetch_openmeteo(hasta)
+        fetch_openmeteo(hasta, [m for m in a.modelos.split(",") if m] or None)
