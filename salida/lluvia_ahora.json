@@ -1,0 +1,121 @@
+{
+ "generado": "2026-12-22T15:02-03:00",
+ "estaciones": {
+  "SACO": {
+   "nombre": "Córdoba Aero",
+   "fuente": "METAR",
+   "hora_utc": "2026-12-22T17:00:00.000Z",
+   "temp": 24,
+   "lloviendo": false,
+   "tormenta_o_lluvia_cerca": false,
+   "tiempo_presente": "sin fenómenos",
+   "reporte": "METAR SACO 221700Z 04007KT 360V090 9999 BKN045 24/22 Q1008 NOSIG"
+  },
+  "SAOC": {
+   "nombre": "Río Cuarto",
+   "fuente": "METAR",
+   "hora_utc": "2026-12-22T17:00:00.000Z",
+   "temp": 28,
+   "lloviendo": false,
+   "tormenta_o_lluvia_cerca": false,
+   "tiempo_presente": "sin fenómenos",
+   "reporte": "METAR SAOC 221700Z 01014KT 9999 FEW030 FEW045CB 28/21 Q1004"
+  },
+  "CORDOBA AERO": {
+   "nombre": "Cordoba Aero",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 23:00:00",
+   "temp": 25.7,
+   "hum": 79.0,
+   "cambio_temp_1h": -3.0,
+   "cambio_hum_1h": -3.0,
+   "posible_lluvia": false,
+   "lat": -31.32,
+   "lon": -64.21
+  },
+  "CORDOBA OBSERVATORIO": {
+   "nombre": "Cordoba Observatorio",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 23:00:00",
+   "temp": 26.6,
+   "hum": 75.0,
+   "cambio_temp_1h": -6.6,
+   "cambio_hum_1h": 14.0,
+   "posible_lluvia": false,
+   "lat": -31.42,
+   "lon": -64.2
+  },
+  "ESCUELA DE AVIACION MILITA": {
+   "nombre": "Escuela De Aviacion Milita",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 21:00:00",
+   "temp": 33.0,
+   "hum": 62.0,
+   "cambio_temp_1h": 0.0,
+   "cambio_hum_1h": 1.0,
+   "posible_lluvia": false,
+   "lat": null,
+   "lon": null
+  },
+  "LABOULAYE AERO": {
+   "nombre": "Laboulaye Aero",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 21:00:00",
+   "temp": 23.1,
+   "hum": 82.0,
+   "cambio_temp_1h": -2.2,
+   "cambio_hum_1h": 6.0,
+   "posible_lluvia": false,
+   "lat": null,
+   "lon": null
+  },
+  "PILAR OBSERVATORIO": {
+   "nombre": "Pilar Observatorio",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 21:00:00",
+   "temp": 32.3,
+   "hum": 66.0,
+   "cambio_temp_1h": -1.4,
+   "cambio_hum_1h": 6.0,
+   "posible_lluvia": false,
+   "lat": null,
+   "lon": null
+  },
+  "RIO CUARTO AERO": {
+   "nombre": "Rio Cuarto Aero",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 21:00:00",
+   "temp": 24.2,
+   "hum": 80.0,
+   "cambio_temp_1h": -0.6,
+   "cambio_hum_1h": 3.0,
+   "posible_lluvia": false,
+   "lat": -33.12,
+   "lon": -64.26
+  },
+  "VILLA DOLORES AERO": {
+   "nombre": "Villa Dolores Aero",
+   "fuente": "SMN",
+   "hora_local": "2026-12-21 21:00:00",
+   "temp": 30.6,
+   "hum": 62.0,
+   "cambio_temp_1h": -1.4,
+   "cambio_hum_1h": 5.0,
+   "posible_lluvia": false,
+   "lat": -31.95,
+   "lon": -65.13
+  }
+ },
+ "confiabilidad_regla_smn": {
+  "precision": 0.3403093721565059,
+  "deteccion": 0.584375,
+  "F1": 0.430132259919494
+ },
+ "regla_smn": {
+  "baja_temp_1h_max": 99,
+  "sube_humedad_1h_min": -99,
+  "humedad_min": 95
+ },
+ "nota": "METAR = lo informa el aeropuerto (más confiable). SMN = deducido de temperatura y humedad.",
+ "fuentes": "METAR (aviationweather.gov), SMN datos abiertos (CC BY 2.5 AR)"
+}
