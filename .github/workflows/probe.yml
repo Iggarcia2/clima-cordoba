@@ -4,31 +4,27 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probar fuentes 2
+      - name: Probar fuentes 3
         run: |
           set +e
           h() { echo; echo "===== $1"; }
-          h smn-datohorario-antiguedad
-          for d in 20260601 20260101 20250101; do echo "$d: $(curl -s -m 60 "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario$d.txt" | grep -c 'CORDOBA AERO')"; done
-          h smn-tiepre
-          curl -s -m 60 "https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre" -o tp.zip; unzip -l tp.zip; unzip -p tp.zip | head -3; unzip -p tp.zip | grep -i -E "cordoba|rio cuarto|pilar" 
-          h smn-ws-estaciones
-          curl -s -m 30 -o /dev/null -w "%{http_code}\n" "https://ws1.smn.gob.ar/v1/weather/location/4864"
-          h meteostat
-          curl -s -m 60 "https://data.meteostat.net/hourly/2026/87344.csv.gz" | gunzip | head -3
-          curl -s -m 60 "https://data.meteostat.net/hourly/2026/87344.csv.gz" | gunzip | tail -3
-          for s in 87328 87453 87467 87534 87470 87345 87349; do echo "$s $(curl -s -m 60 -o /dev/null -w '%{http_code}' https://data.meteostat.net/hourly/2026/$s.csv.gz)"; done
-          h isd-s3
-          curl -s -m 60 "https://noaa-global-hourly-pds.s3.amazonaws.com/2026/87344099999.csv" -o isd.csv; wc -l isd.csv; head -1 isd.csv | cut -c1-600; tail -2 isd.csv | cut -c1-600
-          h metar-history
-          curl -s -m 60 "https://aviationweather.gov/api/data/metar?ids=SACO,SAOC,SAOD,SAOL,SAOM,SACE,SACP,SAOR,SAOU&format=raw&hours=24" | head -40
-          h openmeteo-previous-models
-          curl -s -m 120 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=2026-10-01&end_date=2026-10-01&hourly=temperature_2m_previous_day2&models=ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,gfs_graphcast025,icon_seamless,gem_seamless,jma_seamless,ukmo_seamless,meteofrance_seamless,cma_grapes_global,bom_access_global,kma_seamless" | python3 -c "import json,sys; d=json.load(sys.stdin); [print(k, sum(x is not None for x in v)) for k,v in d.get('hourly',{}).items() if k!='time'] or print(d)"
-          h ohmc-estaciones-fe
-          curl -s -m 30 -L "https://estaciones-fe.ohmc.ar/" -o e.html; head -c 1500 e.html; echo
-          for js in $(grep -o -E 'src="[^"]+\.js"' e.html | sed 's/src="//;s/"//'); do case $js in http*) u=$js;; *) u="https://estaciones-fe.ohmc.ar/${js#/}";; esac; echo "--- $u"; curl -s -m 60 "$u" | grep -o -E '"https?://[^"]{5,120}"|`https?://[^`]{5,120}`|"/api/[^"]{1,100}"|https?://[a-z0-9.-]*ohmc[a-z0-9./_-]*' | sort -u | head -40; done
-          h ohmc-webmet
-          curl -s -m 30 "https://webmet.ohmc.ar/api/v1/radars?active_only=true" | head -c 800; echo
-          for p in stations estaciones observations; do echo "$p $(curl -s -m 30 -o /dev/null -w '%{http_code}' https://webmet.ohmc.ar/api/v1/$p)"; done
-          h ohmc-yaku
-          curl -s -m 30 "https://yaku.ohmc.ar/public/wrf/datos-meteo/" | head -c 1500; echo
+          h meteostat-fuentes
+          for y in 2024 2025 2026; do curl -s -m 60 "https://data.meteostat.net/hourly/$y/87344.csv.gz" | gunzip > ms$y.csv; echo "$y rows $(wc -l < ms$y.csv)"; python3 - ms$y.csv <<'PY'
+          import csv,sys,collections
+          r=list(csv.DictReader(open(sys.argv[1])))
+          for k in ['temp_source','prcp_source','coco_source','wpgt_source']:
+              print(k, collections.Counter(x[k] for x in r).most_common(6))
+          print('prcp>0 obs', sum(1 for x in r if x['prcp'] not in ('','0.0') and x['prcp_source'] not in ('dwd_mosmix','')))
+          PY
+          done
+          h ghcnh
+          for u in "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_ARM00087344_2026.psv" "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-station/GHCNh_ARM00087344_por.psv" "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv"; do echo "--- $u"; curl -s -m 120 -L "$u" -o g.txt -w "%{http_code} %{size_download}\n"; head -c 700 g.txt; echo; grep -i cordoba g.txt | head -5; done
+          h ohmc-js
+          curl -s -m 60 "https://estaciones-fe.ohmc.ar/assets/index-ChMCwDJ_.js" -o i.js; wc -c i.js; grep -o -E '.{60}(fetch\(|baseURL|/api/|axios).{120}' i.js | head -20; grep -o -E 'https?://[A-Za-z0-9._/-]+' i.js | sort -u | head -30
+          h ohmc-yaku-csv
+          curl -s -m 30 "https://yaku.ohmc.ar/public/wrf/datos-meteo/2026_12/" | grep -o 'href="[^"]*"' | head -15
+          h previous-runs-inicio
+          for m in ecmwf_ifs025 ecmwf_aifs025_single gfs_seamless icon_seamless gem_seamless jma_seamless ukmo_seamless meteofrance_seamless cma_grapes_global; do
+            for d in 2023-06-01 2024-01-15 2024-07-01 2025-01-15; do n=$(curl -s -m 60 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=$d&end_date=$d&hourly=temperature_2m_previous_day1&models=$m" | python3 -c "import json,sys; d=json.load(sys.stdin); print(sum(x is not None for x in list(d.get('hourly',{}).values())[-1]) if 'hourly' in d else d.get('reason','?')[:60])"); echo "$m $d $n"; done; done
+          h previous-runs-cape
+          curl -s -m 60 "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.31&longitude=-64.21&start_date=2025-01-15&end_date=2025-01-15&hourly=cape_previous_day1,wind_gusts_10m_previous_day1,relative_humidity_2m_previous_day1&models=gfs_seamless" | head -c 600
