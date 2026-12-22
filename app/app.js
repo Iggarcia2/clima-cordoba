@@ -251,18 +251,33 @@ function ponerMarcaYo() {
   if (marcaYo) marcaYo.setLatLng(miUbic);
   else marcaYo = L.marker(miUbic, {icon: L.divIcon({className: '', html: '<div class="marca-yo"></div>', iconSize: [22, 22]}), title: 'Vos'}).addTo(mapa);
 }
-let mapa, satelite, capaRadar, capas = [], frames = [], cuadro = 0, timer = null, jugando = true;
+let mapa, satelite, capaRadar, capas = [], frames = [], satCapas = [], satTiempos = [], cuadro = 0, timer = null, jugando = true, sinRadar = false;
+const PASOS = 12;  // cuadros de la animación: últimas 2 horas, cada 10 minutos
+const horaTxt = ms => new Date(ms).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'});
+// El satélite (NASA GIBS) publica cada 10 minutos con unos 50 de atraso: armo las últimas 2 horas disponibles.
+function armarSatelite() {
+  satelite.clearLayers();
+  const base = Math.floor((Date.now() - 70 * 6e4) / 6e5) * 6e5;
+  satTiempos = Array.from({length: PASOS}, (_, k) => base - (PASOS - 1 - k) * 6e5);
+  satCapas = satTiempos.map(t => L.tileLayer(
+    `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_Band13_Clean_Infrared/default/${new Date(t).toISOString().slice(0, 16)}:00Z/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`,
+    {opacity: 0, maxNativeZoom: 6, maxZoom: 12, attribution: 'Satélite: NASA GIBS / NOAA GOES'}).addTo(satelite));
+}
 function mostrar(i) {
-  if (!frames.length) return;
-  capas.forEach((c, j) => c.setOpacity(j === i ? 0.75 : 0));
+  const n = PASOS - 1;
+  const ir = frames.length ? Math.round(i * (frames.length - 1) / n) : -1;
+  capas.forEach((c, j) => c.setOpacity(j === ir ? 0.75 : 0));
+  satCapas.forEach((c, j) => c.setOpacity(j === i ? 0.6 : 0));
   cuadro = i; $('radar-barra').value = i;
-  $('radar-hora').textContent = new Date(frames[i].time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'});
+  const conSat = mapa && mapa.hasLayer(satelite);
+  $('radar-hora').textContent = (sinRadar || !frames.length) && conSat ? `Satélite ${horaTxt(satTiempos[i])}`
+    : ir >= 0 ? `Radar ${horaTxt(frames[ir].time * 1000)}` : '';
 }
 function animar() {
   clearTimeout(timer);
-  if (!jugando || !frames.length) return;
-  const sig = (cuadro + 1) % frames.length;
-  timer = setTimeout(() => { mostrar(sig); animar(); }, sig === frames.length - 1 ? 1500 : 500);
+  if (!jugando) return;
+  const sig = (cuadro + 1) % PASOS;
+  timer = setTimeout(() => { mostrar(sig); animar(); }, sig === PASOS - 1 ? 1500 : 600);
 }
 async function radar() {
   if (!window.L || window.DATOS_EMBEBIDOS) {
@@ -273,34 +288,37 @@ async function radar() {
     mapa = L.map('mapa', {zoomControl: true, attributionControl: true}).setView(centro(), miUbic ? 8 : 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
-    satelite = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_Band13_Clean_Infrared/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',
-      {opacity: 0.55, maxNativeZoom: 6, maxZoom: 12, attribution: 'Satélite: NASA GIBS / NOAA GOES'});
+    satelite = L.layerGroup();
     capaRadar = L.layerGroup().addTo(mapa);
     L.control.layers(null, {'Lluvia (radar)': capaRadar, 'Nubes (satélite)': satelite}, {collapsed: false, position: 'topright'}).addTo(mapa);
+    mapa.on('overlayadd overlayremove', () => mostrar(cuadro));
     ponerMarcaYo();
     L.marker(CBA, {icon: L.divIcon({className: '', html: '<div class="marca-cba"></div>', iconSize: [20, 20]})}).addTo(mapa);
   }
+  $('radar-barra').max = PASOS - 1;
+  armarSatelite();
   try {
     const r = await fetch('https://api.rainviewer.com/public/weather-maps.json', {cache: 'no-store'});
     const j = await r.json();
     capaRadar.clearLayers();
-    frames = j.radar?.past || [];
+    frames = (j.radar?.past || []).slice(-PASOS);
     capas = frames.map(f => L.tileLayer(`${j.host}${f.path}/256/{z}/{x}/{y}/2/1_0.png`,
       {opacity: 0, maxNativeZoom: 7, maxZoom: 12, attribution: 'Radar: <a href="https://www.rainviewer.com/">RainViewer</a> · SMN'}).addTo(capaRadar));
-    $('radar-barra').max = Math.max(frames.length - 1, 0);
-    mostrar(frames.length - 1); animar();
+    mostrar(PASOS - 1); animar();
     radarSobreCordoba(j.host, frames).then(rv => {
-      radarVisto = rv;
+      radarVisto = rv; sinRadar = !!rv.sinCobertura;
       if (datos.pr || datos.ll) pintarHoy(datos.pr, datos.ll, rv);
       const nota = $('radar-nota');
       if (rv.sinCobertura) {
         if (!mapa.hasLayer(satelite)) satelite.addTo(mapa);
-        nota.innerHTML = (rv.yo ? 'El radar de tu zona' : 'El radar de Córdoba') + ' no está llegando ahora a RainViewer, así que sumé las nubes del satélite (las más blancas o de color son tormentas). ' +
-          'Podés ver el radar en la <a href="https://www.smn.gob.ar/radar" rel="noopener">página del SMN</a>.';
+        nota.innerHTML = (rv.yo ? 'El radar de tu zona' : 'El radar de Córdoba') + ' no está llegando ahora a RainViewer, así que muestro el satélite de las últimas 2 horas: lo blanco son nubes, y lo amarillo, rojo o verde, nubes de tormenta. ' +
+          'El radar de Córdoba lo podés ver en la <a href="https://www.smn.gob.ar/radar" rel="noopener">página del SMN</a>.';
       } else nota.textContent = 'Últimas 2 horas, cada 10 minutos.';
+      mostrar(cuadro);
     }).catch(() => {});
   } catch {
-    $('radar-nota').textContent = 'No se pudo cargar el radar ahora. Probá actualizar en un rato.';
+    sinRadar = true; satelite.addTo(mapa); mostrar(PASOS - 1); animar();
+    $('radar-nota').textContent = 'No se pudo cargar el radar ahora, así que muestro el satélite. Probá actualizar en un rato.';
   }
 }
 $('radar-play').addEventListener('click', () => { jugando = !jugando; $('radar-play').textContent = jugando ? 'Pausar' : 'Animar'; animar(); });
