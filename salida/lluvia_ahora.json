@@ -1,25 +1,25 @@
 {
- "generado": "2026-12-22T15:36-03:00",
+ "generado": "2026-12-22T16:25-03:00",
  "estaciones": {
   "SACO": {
    "nombre": "Córdoba Aero",
    "fuente": "METAR",
-   "hora_utc": "2026-12-22T18:00:00.000Z",
+   "hora_utc": "2026-12-22T19:00:00.000Z",
    "temp": 25,
    "lloviendo": false,
    "tormenta_o_lluvia_cerca": false,
    "tiempo_presente": "sin fenómenos",
-   "reporte": "METAR SACO 221800Z 01013KT 9999 FEW011 OVC042 25/22 Q1006 NOSIG"
+   "reporte": "METAR SACO 221900Z 01013KT 360V060 9999 SCT012 OVC036 25/21 Q1006 NOSIG"
   },
   "SAOC": {
    "nombre": "Río Cuarto",
    "fuente": "METAR",
-   "hora_utc": "2026-12-22T18:00:00.000Z",
-   "temp": 29,
+   "hora_utc": "2026-12-22T19:00:00.000Z",
+   "temp": 30,
    "lloviendo": false,
    "tormenta_o_lluvia_cerca": false,
    "tiempo_presente": "sin fenómenos",
-   "reporte": "METAR SAOC 221800Z 01013KT 9999 SCT035 29/19 Q1005"
+   "reporte": "METAR SAOC 221900Z 02015KT 9999 SCT035 30/20 Q1003"
   },
   "CORDOBA AERO": {
    "nombre": "Cordoba Aero",
@@ -30,7 +30,7 @@
    "cambio_temp_1h": -3.0,
    "cambio_hum_1h": -3.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 16.6,
+   "antiguedad_horas": 17.4,
    "lat": -31.32,
    "lon": -64.21
   },
@@ -43,7 +43,7 @@
    "cambio_temp_1h": -6.6,
    "cambio_hum_1h": 14.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 16.6,
+   "antiguedad_horas": 17.4,
    "lat": -31.42,
    "lon": -64.2
   },
@@ -56,7 +56,7 @@
    "cambio_temp_1h": 0.0,
    "cambio_hum_1h": 1.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 18.6,
+   "antiguedad_horas": 19.4,
    "lat": null,
    "lon": null
   },
@@ -69,7 +69,7 @@
    "cambio_temp_1h": -2.2,
    "cambio_hum_1h": 6.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 18.6,
+   "antiguedad_horas": 19.4,
    "lat": null,
    "lon": null
   },
@@ -82,7 +82,7 @@
    "cambio_temp_1h": -1.4,
    "cambio_hum_1h": 6.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 18.6,
+   "antiguedad_horas": 19.4,
    "lat": null,
    "lon": null
   },
@@ -95,7 +95,7 @@
    "cambio_temp_1h": -0.6,
    "cambio_hum_1h": 3.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 18.6,
+   "antiguedad_horas": 19.4,
    "lat": -33.12,
    "lon": -64.26
   },
@@ -108,16 +108,16 @@
    "cambio_temp_1h": -1.4,
    "cambio_hum_1h": 5.0,
    "posible_lluvia": null,
-   "antiguedad_horas": 18.6,
+   "antiguedad_horas": 19.4,
    "lat": -31.95,
    "lon": -65.13
   },
   "SMN_ESTADO CORDOBA": {
    "nombre": "Córdoba",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 15:00",
+   "hora_local": "22-diciembre-2026 16:00",
    "tiempo_presente": "Cubierto",
-   "temp": "24.5",
+   "temp": "25",
    "lloviendo": false,
    "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
@@ -125,11 +125,11 @@
   "SMN_ESTADO CORDOBA OBSERVATORIO": {
    "nombre": "Córdoba Observatorio",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 15:00",
-   "tiempo_presente": "Nublado con lluvia en la hora anterior",
-   "temp": "26.1",
+   "hora_local": "22-diciembre-2026 16:00",
+   "tiempo_presente": "Nublado",
+   "temp": "26.5",
    "lloviendo": false,
-   "llovio_hace_poco": true,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO ESC. AVIACION MILITAR": {
@@ -145,8 +145,8 @@
   "SMN_ESTADO LABOULAYE": {
    "nombre": "Laboulaye",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 14:00",
-   "tiempo_presente": "Algo nublado",
+   "hora_local": "22-diciembre-2026 16:00",
+   "tiempo_presente": "Parcialmente nublado",
    "temp": "32.6",
    "lloviendo": false,
    "llovio_hace_poco": false,
@@ -165,19 +165,19 @@
   "SMN_ESTADO PILAR OBS.": {
    "nombre": "Pilar Obs.",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 14:00",
-   "tiempo_presente": "Nublado con lluvia en la hora anterior",
-   "temp": "26.4",
+   "hora_local": "22-diciembre-2026 16:00",
+   "tiempo_presente": "Cubierto",
+   "temp": "24.9",
    "lloviendo": false,
-   "llovio_hace_poco": true,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO RIO CUARTO": {
    "nombre": "Río Cuarto",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 15:00",
+   "hora_local": "22-diciembre-2026 16:00",
    "tiempo_presente": "Parcialmente nublado",
-   "temp": "28.8",
+   "temp": "30",
    "lloviendo": false,
    "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
@@ -185,9 +185,9 @@
   "SMN_ESTADO VILLA DOLORES": {
    "nombre": "Villa Dolores",
    "fuente": "SMN estado del tiempo",
-   "hora_local": "22-diciembre-2026 15:00",
+   "hora_local": "22-diciembre-2026 16:00",
    "tiempo_presente": "Parcialmente nublado",
-   "temp": "31.1",
+   "temp": "31.7",
    "lloviendo": false,
    "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false

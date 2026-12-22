@@ -1,6 +1,6 @@
 {
  "lugar": "Córdoba (Aeropuerto)",
- "generado": "2026-12-22T15:36-03:00",
+ "generado": "2026-12-22T16:25-03:00",
  "dias": [
   {
    "fecha": "2026-12-22",
@@ -101,17 +101,15 @@
   {
    "fecha": "2026-12-24",
    "dias_de_anticipacion": 2,
-   "situacion": "lluvia",
-   "situacion_texto": "Día de lluvia (la mayoría de los modelos da 2 mm o más)",
-   "tmax": 26.5,
+   "situacion": "tormenta_verano",
+   "situacion_texto": "Tormenta de verano (oct-mar, lluvia + mucha energía para tormentas)",
+   "tmax": 26.6,
    "tmax_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
-    "gem_seamless",
-    "ukmo_seamless",
     "meteofrance_seamless"
    ],
-   "tmin": 20.6,
+   "tmin": 20.4,
    "tmin_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -122,7 +120,7 @@
     "ukmo_seamless",
     "meteofrance_seamless"
    ],
-   "viento": 4.1,
+   "viento": 4.4,
    "viento_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -135,9 +133,17 @@
    ],
    "prob_lluvia": 100,
    "va_a_llover": true,
-   "lluvia_mm": 16.0,
+   "lluvia_mm": 36.0,
    "lluvia_modelos": [
-    "ecmwf_aifs025_single"
+    "ecmwf_ifs025",
+    "ecmwf_aifs025_single",
+    "gfs_seamless",
+    "icon_seamless",
+    "gem_seamless",
+    "jma_seamless",
+    "ukmo_seamless",
+    "meteofrance_seamless",
+    "cma_grapes_global"
    ]
   },
   {
@@ -289,13 +295,6 @@
   }
  ],
  "horas": [
-  {
-   "hora": "2026-12-22T15:00",
-   "temp": 30.7,
-   "viento": 3.3,
-   "prob_lluvia": 24,
-   "lluvia_mm": 0.3
-  },
   {
    "hora": "2026-12-22T16:00",
    "temp": 31.1,
@@ -522,84 +521,84 @@
   },
   {
    "hora": "2026-12-24T00:00",
-   "temp": 22.3,
+   "temp": 22.2,
    "viento": 2.9,
    "prob_lluvia": 79,
    "lluvia_mm": 5.3
   },
   {
    "hora": "2026-12-24T01:00",
-   "temp": 21.7,
+   "temp": 21.6,
    "viento": 3.2,
    "prob_lluvia": 88,
    "lluvia_mm": 7.2
   },
   {
    "hora": "2026-12-24T02:00",
-   "temp": 21.3,
+   "temp": 21.2,
    "viento": 2.9,
    "prob_lluvia": 88,
    "lluvia_mm": 7.8
   },
   {
    "hora": "2026-12-24T03:00",
-   "temp": 21.2,
+   "temp": 21.0,
    "viento": 2.8,
    "prob_lluvia": 88,
    "lluvia_mm": 4.0
   },
   {
    "hora": "2026-12-24T04:00",
-   "temp": 21.0,
+   "temp": 20.8,
    "viento": 3.0,
    "prob_lluvia": 90,
    "lluvia_mm": 2.8
   },
   {
    "hora": "2026-12-24T05:00",
-   "temp": 20.8,
+   "temp": 20.6,
    "viento": 2.9,
    "prob_lluvia": 86,
    "lluvia_mm": 1.8
   },
   {
    "hora": "2026-12-24T06:00",
-   "temp": 20.6,
+   "temp": 20.4,
    "viento": 3.3,
    "prob_lluvia": 90,
    "lluvia_mm": 1.7
   },
   {
    "hora": "2026-12-24T07:00",
-   "temp": 20.6,
+   "temp": 20.4,
    "viento": 3.5,
    "prob_lluvia": 67,
    "lluvia_mm": 1.3
   },
   {
    "hora": "2026-12-24T08:00",
-   "temp": 20.9,
+   "temp": 20.7,
    "viento": 3.7,
    "prob_lluvia": 77,
    "lluvia_mm": 0.8
   },
   {
    "hora": "2026-12-24T09:00",
-   "temp": 21.5,
+   "temp": 21.4,
    "viento": 4.0,
    "prob_lluvia": 57,
    "lluvia_mm": 0.7
   },
   {
    "hora": "2026-12-24T10:00",
-   "temp": 22.5,
+   "temp": 22.4,
    "viento": 4.5,
    "prob_lluvia": 37,
    "lluvia_mm": 0.5
   },
   {
    "hora": "2026-12-24T11:00",
-   "temp": 23.8,
+   "temp": 23.7,
    "viento": 5.0,
    "prob_lluvia": 37,
    "lluvia_mm": 0.4
@@ -622,6 +621,13 @@
    "hora": "2026-12-24T14:00",
    "temp": 25.5,
    "viento": 5.4,
+   "prob_lluvia": 25,
+   "lluvia_mm": 0.1
+  },
+  {
+   "hora": "2026-12-24T15:00",
+   "temp": 26.2,
+   "viento": 5.0,
    "prob_lluvia": 25,
    "lluvia_mm": 0.1
   }
