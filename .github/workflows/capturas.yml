@@ -12,5 +12,14 @@ jobs:
       - run: (cd sitio && python3 -m http.server 8765 &) && sleep 1
       - run: npm i --no-save playwright@1.49.1 && mkdir -p capturas && node .github/scripts/capturas.js
       - run: |
+          cd capturas
+          curl -s https://api.rainviewer.com/public/weather-maps.json -o rv.json
+          host=$(python3 -c 'import json;print(json.load(open("rv.json"))["host"])')
+          path=$(python3 -c 'import json;print(json.load(open("rv.json"))["radar"]["past"][-1]["path"])')
+          curl -s "$host$path/256/7/-31.41/-64.19/2/0_0.png" -o radar_cba_z7.png
+          curl -s "$host$path/256/4/-31.41/-64.19/2/0_0.png" -o radar_cba_z4.png
+          curl -s "$host/v2/coverage/0/256/7/-31.41/-64.19/0/0_0.png" -o cobertura_z7.png
+          curl -s "$host/v2/coverage/0/256/4/-31.41/-64.19/0/0_0.png" -o cobertura_z4.png
+      - run: |
           cd capturas && git init -q -b capturas && git add . && git -c user.name=bot -c user.email=bot@x commit -qm capturas
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capturas

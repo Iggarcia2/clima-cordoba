@@ -219,7 +219,8 @@ def rain_now():
             est[f"SMN_ESTADO {plain(f[0])}"] = {
                 "nombre": f[0], "fuente": "SMN estado del tiempo", "hora_local": f"{f[1]} {f[2]}",
                 "tiempo_presente": estado, "temp": f[5] if len(f) > 5 else None,
-                "lloviendo": any(k in e for k in ["LLUVIA", "LLOVIZNA", "CHAPARRON"]),
+                "lloviendo": any(k in e for k in ["LLUVIA", "LLOVIZNA", "CHAPARRON"]) and "HORA ANTERIOR" not in e,
+                "llovio_hace_poco": "HORA ANTERIOR" in e,
                 "tormenta_o_lluvia_cerca": any(k in e for k in ["TORMENTA", "PRECIPITACION A LA VISTA"])}
     except Exception as e:
         est["_error_estado_smn"] = str(e)

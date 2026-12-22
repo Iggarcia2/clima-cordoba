@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const kmh = ms => ms == null ? null : Math.round(ms * 3.6);
 const r0 = x => x == null ? '--' : Math.round(x);
 const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
-const CERCA = ['SACO', 'SMN_ESTADO CORDOBA AERO', 'SMN_ESTADO CORDOBA OBSERVATORIO'];
+const CERCA = ['SACO', 'SMN_ESTADO CORDOBA', 'SMN_ESTADO CORDOBA AERO', 'SMN_ESTADO CORDOBA OBSERVATORIO', 'SMN_ESTADO ESC. AVIACION MILITAR'];
 let ultimaCarga = 0, datos = {}, radarVisto = null;
 
 // ---------- íconos ----------
@@ -37,7 +37,9 @@ function tipoDia(d) {
 const nombreTipo = {sol:'Despejado', algo:'Algo nublado, poca chance de lluvia', nube:'Nublado', lluvia:'Lluvia', tormenta:'Tormentas'};
 
 // ---------- fechas ----------
-const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+// fecha y hora de Córdoba (UTC-3, sin horario de verano), sin importar la zona del aparato
+const ahoraCba = () => new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 13) + ':00';
+const hoyLocal = () => ahoraCba().slice(0, 10);
 const fechaDe = s => { const [y,m,d] = s.slice(0,10).split('-').map(Number); return new Date(y, m-1, d); };
 function nombreDia(fecha) {
   const hoy = fechaDe(hoyLocal()), f = fechaDe(fecha), dif = Math.round((f - hoy) / 864e5);
@@ -102,6 +104,12 @@ function pintarHoy(pr, ll, rv) {
   const horas = pr?.horas || [];
   const ahoraH = horas[0];
   const temp = fresco && saco.temp != null ? saco.temp : ahoraH?.temp;
+  // si el aeropuerto midió hace poco, corrijo las próximas horas: la diferencia se va borrando en unas 6 horas
+  if (pr && fresco && saco.temp != null && ahoraH?.temp != null && !pr._corregido) {
+    const dif = saco.temp - ahoraH.temp;
+    pr.horas.forEach((h, i) => { if (h.temp != null) h.temp = h.temp + dif * Math.exp(-i / 3); });
+    pr._corregido = true;
+  }
   $('temp-ahora').textContent = `${r0(temp)}°`;
   $('temp-ahora').title = fresco ? `Medido en el aeropuerto a las ${horaCba(saco.hora_utc)}` : 'Pronóstico para esta hora';
   const hoy = (pr?.dias || []).find(d => d.fecha === hoyLocal()) || pr?.dias?.[0];
@@ -111,16 +119,18 @@ function pintarHoy(pr, ll, rv) {
   // ¿llueve ahora? (estaciones de la ciudad, informadas por la estación misma)
   const cerca = CERCA.map(k => est[k]).filter(Boolean)
     .filter(e => { const h = e.hora_utc ? horasDesde(e.hora_utc) : null; return h == null || h < 3; });
-  const lloviendo = cerca.find(e => e.lloviendo), tormenta = cerca.find(e => e.tormenta_o_lluvia_cerca);
+  const lloviendo = cerca.find(e => e.lloviendo && !/hora anterior/i.test(e.tiempo_presente || '')), tormenta = cerca.find(e => e.tormenta_o_lluvia_cerca);
+  const llovio = cerca.find(e => e.llovio_hace_poco || /hora anterior/i.test(e.tiempo_presente || ''));
   const ref = cerca.find(e => e.fuente === 'METAR') || cerca[0];
   const cuando = e => e?.hora_utc ? horaCba(e.hora_utc) : horaDe(e?.hora_local);
   const el = $('llueve');
   const rCerca = rv?.ahora, enCiudad = rCerca && rCerca.km <= 8;
-  const hr = rv ? new Date(rv.time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Cordoba'}) : '';
+  const hr = rv ? new Date(rv.time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'}) : '';
   el.classList.toggle('si', !!(lloviendo || tormenta || enCiudad));
   if (enCiudad) el.textContent = `El radar muestra lluvia sobre Córdoba (${hr})`;
   else if (lloviendo) el.textContent = `Está lloviendo en Córdoba (${lloviendo.nombre}, ${cuando(lloviendo)})`;
   else if (tormenta) el.textContent = `Hay tormenta o lluvia cerca (${tormenta.nombre}, ${cuando(tormenta)})`;
+  else if (llovio) el.textContent = `No llueve ahora, pero llovió en la última hora (${llovio.nombre}, ${cuando(llovio)}).`;
   else if (ref) el.textContent = `No llueve en Córdoba ahora (${ref.nombre}, ${cuando(ref)})`;
   else if (rv) el.textContent = `No llueve en Córdoba ahora (radar, ${hr})`;
   else el.textContent = 'No hay datos recientes de las estaciones de la ciudad. Mirá el radar.';
@@ -138,7 +148,7 @@ function pintarHoy(pr, ll, rv) {
   else if (prox && !lloviendo && !enCiudad) { av.hidden = false; av.textContent = `Puede llover desde las ${horaDe(prox.hora)} (${prox.prob_lluvia}% de chance)`; }
   else av.hidden = true;
 
-  const h = new Date().getHours(), noche = h < 7 || h >= 20;
+  const h = Number(ahoraCba().slice(11, 13)), noche = h < 7 || h >= 20;
   const tipo = enCiudad ? 'lluvia' : lloviendo ? (tormenta ? 'tormenta' : 'lluvia') : (ahoraH && ahoraH.prob_lluvia >= 50 ? 'lluvia' : hoy ? tipoDia(hoy) : 'sol');
   $('cielo').innerHTML = icono(tipo, noche && (tipo === 'sol' || tipo === 'algo'));
 }
@@ -187,6 +197,7 @@ async function cargar() {
   const btn = $('recargar'); btn.classList.add('girando');
   try {
     const [pr, ll] = await Promise.all([leerJSON('pronostico').catch(() => null), leerJSON('lluvia_ahora').catch(() => null)]);
+    if (pr?.horas) pr.horas = pr.horas.filter(h => h.hora >= ahoraCba());
     datos = {pr, ll};
     pintarHoy(pr, ll, radarVisto); pintarHoras(pr); pintarDias(pr); pintarEstaciones(ll);
     $('actualizado').textContent = pr ? `Pronóstico calculado a las ${horaDe(pr.generado)} del ${pr.generado.slice(8,10)}/${pr.generado.slice(5,7)}; se recalcula cada 3 horas.` +
@@ -202,7 +213,7 @@ function mostrar(i) {
   if (!frames.length) return;
   capas.forEach((c, j) => c.setOpacity(j === i ? 0.75 : 0));
   cuadro = i; $('radar-barra').value = i;
-  $('radar-hora').textContent = new Date(frames[i].time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Argentina/Cordoba'});
+  $('radar-hora').textContent = new Date(frames[i].time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'});
 }
 function animar() {
   clearTimeout(timer);
@@ -217,9 +228,8 @@ async function radar() {
   }
   if (!mapa) {
     mapa = L.map('mapa', {zoomControl: true, attributionControl: true}).setView(CBA, 7);
-    const oscuro = matchMedia('(prefers-color-scheme: dark)').matches;
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${oscuro ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`,
-      {maxZoom: 12, subdomains: 'abcd', attribution: '© OpenStreetMap, © CARTO'}).addTo(mapa);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom: 12, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
     L.marker(CBA, {icon: L.divIcon({className: '', html: '<div class="marca-cba"></div>', iconSize: [20, 20]})}).addTo(mapa);
   }
   try {

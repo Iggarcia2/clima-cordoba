@@ -41,14 +41,14 @@ section{background:var(--panel);border-radius:18px;padding:18px 16px;margin-top:
 .barra-lluvia i{position:absolute;bottom:0;left:0;right:0;background:var(--agua);border-radius:5px}
 .prob{color:var(--agua);font-size:13px;font-weight:600}
 .dias{list-style:none;margin:0;padding:0}
-.dia{display:grid;grid-template-columns:5.2em 34px 4.6em minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
+.dia{display:grid;grid-template-columns:4.3em 32px 3.9em minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
 .dia:first-child{border-top:0}
 .dia .nombre{font-weight:600}
 .dia .nombre small{display:block;font-weight:400;color:var(--suave);font-size:13px}
-.dia svg{width:34px;height:34px}
+.dia svg{width:32px;height:32px}
 .dia .lluvia{color:var(--agua);font-size:14px;font-weight:600;line-height:1.25}
 .dia .lluvia small{display:block;color:var(--suave);font-weight:400}
-.rango{display:grid;grid-template-columns:2.4em minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.rango{display:grid;grid-template-columns:2em minmax(40px,1fr) 2em;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .rango span:last-child{text-align:end;font-weight:600}
 .rango .pista{height:8px;border-radius:4px;background:var(--linea);position:relative}
 .rango .pista i{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#4fb3ff,#ffb13d,#ff6a3d)}
