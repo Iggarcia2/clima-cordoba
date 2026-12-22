@@ -108,6 +108,24 @@ def hourly_blend(hourly, dias, horas=48):
     return out
 
 
+def weighted(values, var, lead, situ, rain=False):
+    p = PESOS["pesos"].get(var, {}).get(str(lead), {})
+    t = p.get(situ) or p.get("todas") or {}
+    num = den = 0.0
+    used = []
+    for m, v in values.items():
+        if m not in t or t[m]["peso"] <= 0 or v is None or np.isnan(v):
+            continue
+        x = (1.0 if v >= PESOS["umbral_lluvia_mm"] else 0.0) if rain else v - t[m]["sesgo"]
+        num += t[m]["peso"] * x
+        den += t[m]["peso"]
+        used.append(m)
+    if den == 0:
+        vals = [v for v in values.values() if v is not None and not np.isnan(v)]
+        return (float(np.mean(vals)) if vals else None), "promedio"
+    return num / den, used
+
+
 def forecast():
     daily, hourly = fetch_models(con_horas=True)
     cons = consensus(daily)
