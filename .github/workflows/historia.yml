@@ -1,0 +1,33 @@
+name: historia
+# Baja la historia (pronósticos pasados + mediciones) y/o la analiza.
+on:
+  workflow_dispatch:
+    inputs:
+      paso:
+        description: "bajar, analizar o todo"
+        default: "todo"
+permissions:
+  contents: write
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Bajar historia
+        if: inputs.paso != 'analizar'
+        run: python src/fetch_history.py
+      - name: Analizar
+        if: inputs.paso != 'bajar'
+        run: python src/analyze.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data resultados 2>/dev/null || true
+          git commit -m "Historia: datos y análisis ($(date -u +%F))" || echo "sin cambios"
+          git pull --rebase -q && git push

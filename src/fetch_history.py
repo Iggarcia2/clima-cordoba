@@ -42,6 +42,8 @@ def fetch_openmeteo(hasta):
     for model in C.MODELS:
         path = OUT / f"openmeteo_{model}.csv.gz"
         cols = [f"{v}_previous_day{l}" for v in OM_VARS for l in C.LEADS]
+        if model == "gfs_seamless":
+            cols += [f"cape_previous_day{l}" for l in C.LEADS]
         rows = {}
         start = C.HIST_START
         while start <= hasta:
@@ -49,8 +51,15 @@ def fetch_openmeteo(hasta):
             url = ("https://previous-runs-api.open-meteo.com/v1/forecast"
                    f"?latitude={C.LAT}&longitude={C.LON}&start_date={start}&end_date={end}"
                    f"&hourly={','.join(cols)}&models={model}&wind_speed_unit=ms&timezone=GMT")
+            d = None
+            for attempt in range(6):
+                try:
+                    d = json.loads(get(url))
+                    break
+                except Exception as e:
+                    print(f"  {model} {start}: reintento {attempt+1} ({e})", flush=True)
+                    time.sleep(30 * (attempt + 1))
             try:
-                d = json.loads(get(url))
                 hr = d["hourly"]
                 keys = [k for k in hr if k != "time"]
                 for i, t in enumerate(hr["time"]):
@@ -130,6 +139,42 @@ def fetch_smn(hasta):
     print(f"SMN: {len(allrows)} registros horarios, estaciones: {sorted(names)}", flush=True)
 
 
+# ---------- GHCNh (NOAA): observaciones horarias con lluvia medida ----------
+def fetch_ghcnh(hasta):
+    for sid in ["ARI0000SACO"]:
+        parts = []
+        for y in range(C.HIST_START.year, hasta.year + 1):
+            url = ("https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/"
+                   f"by-year/{y}/psv/GHCNh_{sid}_{y}.psv")
+            try:
+                txt = get(url).decode("utf-8", "replace")
+                parts.append(txt if not parts else txt.split("\n", 1)[1])
+                print(f"GHCNh {sid} {y}: {txt.count(chr(10))} filas", flush=True)
+            except Exception as e:
+                print(f"  GHCNh {sid} {y}: {e}", flush=True)
+        if parts:
+            with gzip.open(OUT / f"ghcnh_{sid}.psv.gz", "wt") as f:
+                f.write("".join(parts))
+
+
+# ---------- METAR (archivo de Iowa State, IEM): tiempo presente hora por hora ----------
+def fetch_metar(hasta):
+    for icao in C.METAR_IDS:
+        a, b = C.HIST_START, hasta + timedelta(days=1)
+        url = ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?"
+               f"station={icao}&data=tmpc&data=relh&data=sknt&data=gust&data=wxcodes"
+               f"&year1={a.year}&month1={a.month}&day1={a.day}&year2={b.year}&month2={b.month}&day2={b.day}"
+               "&tz=Etc/UTC&format=onlycomma&missing=empty&trace=T")
+        try:
+            txt = get(url, timeout=600).decode()
+            with gzip.open(OUT / f"metar_{icao}.csv.gz", "wt") as f:
+                f.write(txt)
+            print(f"METAR {icao}: {txt.count(chr(10))} reportes", flush=True)
+        except Exception as e:
+            print(f"  METAR {icao}: {e}", flush=True)
+        time.sleep(5)
+
+
 # ---------- Meteostat: lluvia medida y tiempo presente (METAR/SYNOP) ----------
 def fetch_meteostat(hasta):
     for st in ["87344", "87345", "87328", "87453", "87467", "87534", "87349"]:
@@ -150,12 +195,16 @@ def fetch_meteostat(hasta):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--hasta", default=str(date.today() - timedelta(days=2)))
-    ap.add_argument("--solo", default="openmeteo,smn,meteostat")
+    ap.add_argument("--solo", default="openmeteo,smn,ghcnh,metar")
     a = ap.parse_args()
     hasta = date.fromisoformat(a.hasta)
     OUT.mkdir(parents=True, exist_ok=True)
     if "meteostat" in a.solo:
         fetch_meteostat(hasta)
+    if "ghcnh" in a.solo:
+        fetch_ghcnh(hasta)
+    if "metar" in a.solo:
+        fetch_metar(hasta)
     if "smn" in a.solo:
         fetch_smn(hasta)
     if "openmeteo" in a.solo:
