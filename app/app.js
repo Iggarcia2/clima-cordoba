@@ -187,12 +187,14 @@ function pintarDias(pr) {
 }
 
 function pintarEstaciones(ll) {
-  const est = Object.entries(ll?.estaciones || {}).filter(([k]) => !k.startsWith('_'));
+  // las del archivo horario del SMN llegan con mucho atraso: si el dato tiene más de 6 horas, no las muestro
+  const est = Object.entries(ll?.estaciones || {}).filter(([k, e]) => !k.startsWith('_') && !(e.antiguedad_horas > 6));
   const visto = new Set();
   const filas = est.map(([k, e]) => {
     let estado = 'nada', txt;
     if (e.fuente === 'SMN' ) { txt = e.posible_lluvia ? 'Posible lluvia (por temperatura y humedad)' : `Humedad ${r0(e.hum)}%`; if (e.posible_lluvia) estado = 'cerca'; }
-    else { txt = e.tiempo_presente || ''; estado = e.lloviendo ? 'si' : e.tormenta_o_lluvia_cerca ? 'cerca' : 'no'; }
+    else { txt = e.tiempo_presente || ''; const antes = e.llovio_hace_poco || /hora anterior/i.test(e.tiempo_presente || '');
+      estado = e.lloviendo && !antes ? 'si' : (e.tormenta_o_lluvia_cerca || antes) ? 'cerca' : 'no'; }
     const cuando = e.hora_utc ? horaCba(e.hora_utc) : horaDe(e.hora_local);
     const clave = (e.nombre || k).toLowerCase() + e.fuente;
     if (visto.has(clave)) return ''; visto.add(clave);
