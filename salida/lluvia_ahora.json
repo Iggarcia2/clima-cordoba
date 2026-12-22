@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T15:35-03:00",
+ "generado": "2026-12-22T15:36-03:00",
  "estaciones": {
   "SACO": {
    "nombre": "Córdoba Aero",
@@ -119,6 +119,7 @@
    "tiempo_presente": "Cubierto",
    "temp": "24.5",
    "lloviendo": false,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO CORDOBA OBSERVATORIO": {
@@ -127,7 +128,8 @@
    "hora_local": "22-diciembre-2026 15:00",
    "tiempo_presente": "Nublado con lluvia en la hora anterior",
    "temp": "26.1",
-   "lloviendo": true,
+   "lloviendo": false,
+   "llovio_hace_poco": true,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO ESC. AVIACION MILITAR": {
@@ -136,7 +138,8 @@
    "hora_local": "22-diciembre-2026 15:00",
    "tiempo_presente": "Nublado con lluvia en la hora anterior",
    "temp": "25.8",
-   "lloviendo": true,
+   "lloviendo": false,
+   "llovio_hace_poco": true,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO LABOULAYE": {
@@ -146,6 +149,7 @@
    "tiempo_presente": "Algo nublado",
    "temp": "32.6",
    "lloviendo": false,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO MARCOS JUAREZ": {
@@ -154,7 +158,8 @@
    "hora_local": "22-diciembre-2026 15:00",
    "tiempo_presente": "Nublado con lluvia en la hora anterior",
    "temp": "26.4",
-   "lloviendo": true,
+   "lloviendo": false,
+   "llovio_hace_poco": true,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO PILAR OBS.": {
@@ -163,7 +168,8 @@
    "hora_local": "22-diciembre-2026 14:00",
    "tiempo_presente": "Nublado con lluvia en la hora anterior",
    "temp": "26.4",
-   "lloviendo": true,
+   "lloviendo": false,
+   "llovio_hace_poco": true,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO RIO CUARTO": {
@@ -173,6 +179,7 @@
    "tiempo_presente": "Parcialmente nublado",
    "temp": "28.8",
    "lloviendo": false,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO VILLA DOLORES": {
@@ -182,6 +189,7 @@
    "tiempo_presente": "Parcialmente nublado",
    "temp": "31.1",
    "lloviendo": false,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   },
   "SMN_ESTADO VILLA MARIA DEL RIO SECO": {
@@ -191,6 +199,7 @@
    "tiempo_presente": "Cubierto",
    "temp": "26.2",
    "lloviendo": false,
+   "llovio_hace_poco": false,
    "tormenta_o_lluvia_cerca": false
   }
  },
