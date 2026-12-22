@@ -21,9 +21,9 @@ jobs:
       - name: Bajar historia
         if: inputs.paso != 'analizar'
         run: python src/fetch_history.py
-      - name: Analizar
+      - name: Normalizar y analizar
         if: inputs.paso != 'bajar'
-        run: python src/analyze.py
+        run: python src/pipeline.py --sin-bajar
       - name: Guardar resultados
         run: |
           git config user.name "github-actions[bot]"
