@@ -31,6 +31,12 @@ comparación: bajar un año de corridas son decenas de GB. Queda como próximo p
 - Hay archivos desde por lo menos 2024. Se guardan sólo las estaciones de la provincia de Córdoba.
 - Licencia: CC BY 2.5 AR (citar al SMN).
 
+**SMN, estado del tiempo** (en vivo, `src/live.py`)
+- Pedido: `https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre` (zip con un .txt).
+- Una fila por estación, separada por `;`: `nombre;fecha;hora;estado (texto, p. ej. "Nublado con lluvia");visibilidad;temperatura;sensación;humedad;viento;presión`.
+- Se actualiza cada hora y sirve para saber si está lloviendo ahora en 9 estaciones de la provincia.
+  El archivo horario (`datohorario`) llega con atraso, así que para "ahora" se usa éste y el METAR.
+
 **METAR, archivo de Iowa Environmental Mesonet** (`metar_<OACI>.csv.gz`)
 - Pedido: `https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=SACO&data=tmpc&data=relh&data=sknt&data=gust&data=wxcodes&...`
 - CSV: `station,valid (UTC),tmpc,relh,sknt (nudos),gust,wxcodes`. `wxcodes` es el tiempo presente del parte:

@@ -26,7 +26,7 @@ El flujo **vivo** corre solo cada 3 horas.
 | `src/fetch_history.py` | Baja pronósticos pasados (Open-Meteo, 9 modelos, 1 a 5 días de anticipación) y observaciones (SMN horario, METAR, GHCNh) a `data/historia/` |
 | `src/normalize.py` | Lee cada fuente en su formato y la pasa a un formato común en `data/normalizado/` |
 | `src/analyze.py` | Clasifica cada día en una situación, mide el error de cada modelo, ajusta pesos y corrección de sesgo por situación con 2024-2025 y los prueba en 2026. Escribe `resultados/informe.md` y `resultados/pesos.json` |
-| `src/live.py` | Baja los pronósticos actuales, clasifica cada día, aplica los pesos y escribe `salida/pronostico.json`; también `salida/lluvia_ahora.json` (¿está lloviendo en cada estación?) |
+| `src/live.py` | Baja los pronósticos actuales, clasifica cada día, aplica los pesos y escribe `salida/pronostico.json`; también `salida/lluvia_ahora.json` (¿está lloviendo en cada estación?, según METAR y el estado del tiempo del SMN) |
 | `src/common.py` | Situaciones, cálculo diario y consenso entre modelos, compartido por el análisis y el vivo |
 | `docs/fuentes.md` | Formato de cada fuente y lo que no se pudo usar |
 
