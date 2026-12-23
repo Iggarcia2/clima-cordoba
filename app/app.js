@@ -11,6 +11,7 @@ let ultimaCarga = 0, datos = {}, radarVisto = null;
 
 // ---------- lugar ----------
 const CBA = [-31.41, -64.19], AERO = [-31.32, -64.21];
+const kmTxt = km => km < 10 ? km.toFixed(1).replace('.', ',') : String(Math.round(km));
 const kmEntre = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
 // El lugar elegido se guarda sólo en este aparato: la ubicación del teléfono por un día, uno buscado hasta que lo cambies.
 let lugar = {p: CBA, nombre: 'Córdoba', fuente: 'cba'};
@@ -166,7 +167,7 @@ function pintarHoy(pr, ll, rvIn, actual) {
   const hr = rv ? new Date(rv.time * 1000).toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba'}) : '';
   el.classList.toggle('si', !!(lloviendo || tormenta || enCiudad));
   if (enCiudad) el.textContent = `El radar muestra lluvia ${aca} (${hr})`;
-  else if (lloviendo) el.textContent = `Está lloviendo cerca (${lloviendo.nombre}, a ${Math.round(lloviendo.km)} km, ${cuando(lloviendo)})`;
+  else if (lloviendo) el.textContent = `Está lloviendo cerca (${lloviendo.nombre}, a ${kmTxt(lloviendo.km)} km, ${cuando(lloviendo)})`;
   else if (tormenta) el.textContent = `Hay tormenta o lluvia cerca (${tormenta.nombre}, ${cuando(tormenta)})`;
   else if (llovio) el.textContent = `No llueve ahora, pero llovió en la última hora (${llovio.nombre}, ${cuando(llovio)}).`;
   else if (ref) el.textContent = `No llueve ${aca} ahora (${ref.nombre}, ${cuando(ref)})`;
@@ -228,7 +229,7 @@ function pintarEstaciones(ll) {
     const clave = (e.nombre || k).toLowerCase() + e.fuente;
     if (visto.has(clave)) return ''; visto.add(clave);
     const viejo = e.antiguedad_horas > 3 ? ` · dato de hace ${Math.round(e.antiguedad_horas)} h` : '';
-    const km = e.km != null ? ` · a ${e.km < 10 ? e.km.toFixed(1).replace('.', ',') : Math.round(e.km)} km` : '';
+    const km = e.km != null ? ` · a ${kmTxt(e.km)} km` : '';
     return {orden: n, html: `<li class="${estado}"><span class="punto"></span><span>${esc(e.nombre)}<small>${esc(txt)} · ${esc(e.fuente)} ${esc(cuando)}${esc(km)}${viejo}</small></span><span class="t">${e.temp != null && e.temp !== '' ? r0(Number(e.temp)) + '°' : ''}</span></li>`};
   }).filter(Boolean).sort((a, b) => a.orden - b.orden);
   $('estaciones').innerHTML = filas.map(f => f.html).join('') || '<li>Sin datos de estaciones por ahora.</li>';
@@ -244,7 +245,7 @@ async function cargar() {
     let pr = null, aviso = '';
     if (!local) {
       try { pr = await Mezcla.pronosticar(lugar.p[0], lugar.p[1], lugar.nombre); }
-      catch { aviso = ' No pude calcular el pronóstico de este lugar, así que muestro el de Córdoba capital.'; }
+      catch { aviso = ' Open-Meteo no respondió y no pude calcular el pronóstico de este lugar, así que muestro el de Córdoba capital. Probá actualizar en un rato.'; }
     }
     if (!pr) pr = await leerJSON('pronostico').catch(() => null);
     if (pr?.horas) pr.horas = pr.horas.filter(h => h.hora >= ahoraCba());

@@ -161,9 +161,22 @@ window.Mezcla = (() => {
     return out;
   }
 
+  // guardo la respuesta de Open-Meteo media hora por lugar, para no pedirla de nuevo en cada recarga
+  async function bajarGuardado(lat, lon) {
+    const clave = `om:${lat.toFixed(2)},${lon.toFixed(2)}`;
+    try { const g = JSON.parse(localStorage.getItem(clave) || 'null'); if (g && Date.now() - g.t < 30 * 6e4) return g.d; } catch {}
+    const d = await bajar(lat, lon);
+    if (d.error) throw new Error(d.reason || 'Open-Meteo');
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith('om:') && k !== clave) localStorage.removeItem(k);
+      localStorage.setItem(clave, JSON.stringify({t: Date.now(), d}));
+    } catch {}
+    return d;
+  }
+
   async function pronosticar(lat, lon, nombre) {
     await leerPesos();
-    const pm = porModelo(await bajar(lat, lon));
+    const pm = porModelo(await bajarGuardado(lat, lon));
     if (!Object.keys(pm.modelos).length) throw new Error('sin modelos');
     const dias = diarios(pm);
     const iso = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 16);
