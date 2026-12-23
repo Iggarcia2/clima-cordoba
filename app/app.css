@@ -75,3 +75,16 @@ main>section{background:var(--panel);border-radius:18px;padding:18px 16px;margin
 .botones{display:flex;gap:8px}
 .icono.activo{background:#fff;color:var(--cielo)}
 .marca-yo{width:16px;height:16px;border-radius:50%;background:#2f86e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,134,232,.25)}
+.lugar{display:flex;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;padding:6px 8px 6px 0;min-height:44px;text-align:left}
+.lugar h1{font-size:22px;font-weight:600}
+.lugar:focus-visible{outline:3px solid var(--sol);outline-offset:2px;border-radius:8px}
+.buscador{margin-top:12px;background:rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.buscador input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:0;color:#0d1b2e;background:#fff}
+.resultados{list-style:none;margin:8px 0 0;padding:0}
+.resultados button{width:100%;text-align:left;background:none;border:0;color:#fff;padding:10px 6px;border-radius:8px;cursor:pointer;font:inherit;min-height:44px}
+.resultados button:hover,.resultados button:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.resultados small{display:block;opacity:.8;font-size:13px}
+.buscador-pie{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chico{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;padding:0 14px;height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.estaciones .km{color:var(--suave);font-size:13px}

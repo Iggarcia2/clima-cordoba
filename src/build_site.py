@@ -28,6 +28,18 @@ def main(vista_previa=False):
     datos.mkdir()
     for nombre in ["pronostico", "lluvia_ahora"]:
         shutil.copy(SALIDA / f"{nombre}.json", datos / f"{nombre}.json")
+    # pesos aprendidos (versión liviana) para que la app arme el pronóstico combinado en cualquier lugar
+    P = json.loads((ROOT / "resultados" / "pesos.json").read_text())
+    liv = {"umbral_lluvia_mm": P["umbral_lluvia_mm"], "pesos": {}}
+    for var, porLead in P["pesos"].items():
+        for lead, tablas in porLead.items():
+            for situ, t in tablas.items():
+                if situ == "umbral_prob":
+                    liv["pesos"].setdefault(var, {}).setdefault(lead, {})["umbral_prob"] = t
+                    continue
+                liv["pesos"].setdefault(var, {}).setdefault(lead, {})[situ] = {
+                    m: [round(v["peso"], 3), round(v["sesgo"], 2)] for m, v in t.items() if v["peso"] > 0}
+    (datos / "pesos.json").write_text(json.dumps(liv, separators=(",", ":")))
     if vista_previa:
         emb = {n: json.loads((SALIDA / f"{n}.json").read_text()) for n in ["pronostico", "lluvia_ahora"]}
         (SITIO / "datos-embebidos.js").write_text("window.DATOS_EMBEBIDOS=" + json.dumps(emb, ensure_ascii=False) + ";\n")

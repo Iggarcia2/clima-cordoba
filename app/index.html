@@ -23,7 +23,9 @@
 <body>
 <header id="hoy" class="hoy">
   <div class="cab">
-    <h1>Córdoba</h1>
+    <button id="lugar-boton" class="lugar" aria-label="Cambiar de lugar"><h1 id="lugar-nombre">Córdoba</h1>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <div class="botones">
     <button id="ubicar" class="icono" aria-label="Usar mi ubicación" title="Usar mi ubicación">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>
@@ -33,6 +35,16 @@
     </button>
     </div>
   </div>
+  <form id="buscador" class="buscador" hidden role="search">
+    <label for="buscar" class="oculto">Buscar un lugar</label>
+    <input id="buscar" type="search" placeholder="Buscá tu ciudad o barrio" autocomplete="off" enterkeyhint="search">
+    <ul id="resultados" class="resultados"></ul>
+    <div class="buscador-pie">
+      <button type="button" id="buscar-gps" class="chico">Usar mi ubicación</button>
+      <button type="button" id="buscar-cba" class="chico">Córdoba capital</button>
+      <button type="button" id="buscar-cerrar" class="chico">Cerrar</button>
+    </div>
+  </form>
   <div class="ahora">
     <div id="cielo" class="cielo" aria-hidden="true"></div>
     <div>
@@ -85,6 +97,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="mezcla.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+name: prueba-mezcla
+# Temporal: verifica que el pronóstico que arma la app en el navegador da lo mismo que src/live.py.
+on: [workflow_dispatch]
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt && python src/build_site.py
+      - run: python .github/scripts/prueba_mezcla.py

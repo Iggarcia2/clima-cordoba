@@ -176,7 +176,9 @@ def rain_now():
                                 "hora_utc": m.get("reportTime"), "temp": m.get("temp"),
                                 "lloviendo": any(x in wx for x in ["RA", "DZ"]) and "RE" not in wx.replace("TSRA", ""),
                                 "tormenta_o_lluvia_cerca": any(x in wx for x in ["TS", "VC", "RE"]),
-                                "tiempo_presente": wx or "sin fenómenos", "reporte": raw}
+                                "tiempo_presente": wx or "sin fenómenos", "reporte": raw,
+                                "lat": m.get("lat") or C.METAR_COORDS.get(m["icaoId"], (None, None))[0],
+                                "lon": m.get("lon") or C.METAR_COORDS.get(m["icaoId"], (None, None))[1]}
     except Exception as e:
         est["_error_metar"] = str(e)
     # 2) Estaciones SMN: regla de temperatura y humedad (validada contra METAR en la historia)
@@ -221,7 +223,9 @@ def rain_now():
                 "tiempo_presente": estado, "temp": f[5] if len(f) > 5 else None,
                 "lloviendo": any(k in e for k in ["LLUVIA", "LLOVIZNA", "CHAPARRON"]) and "HORA ANTERIOR" not in e,
                 "llovio_hace_poco": "HORA ANTERIOR" in e,
-                "tormenta_o_lluvia_cerca": any(k in e for k in ["TORMENTA", "PRECIPITACION A LA VISTA"])}
+                "tormenta_o_lluvia_cerca": any(k in e for k in ["TORMENTA", "PRECIPITACION A LA VISTA"]),
+                "lat": C.SMN_ESTADO_COORDS.get(plain(f[0]), (None, None))[0],
+                "lon": C.SMN_ESTADO_COORDS.get(plain(f[0]), (None, None))[1]}
     except Exception as e:
         est["_error_estado_smn"] = str(e)
     v = PESOS.get("lluvia_ahora") or {}
