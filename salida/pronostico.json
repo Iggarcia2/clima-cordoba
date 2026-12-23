@@ -1,6 +1,6 @@
 {
  "lugar": "Córdoba (Aeropuerto)",
- "generado": "2026-12-23T09:20-03:00",
+ "generado": "2026-12-23T10:41-03:00",
  "dias": [
   {
    "fecha": "2026-12-23",
@@ -294,13 +294,6 @@
   }
  ],
  "horas": [
-  {
-   "hora": "2026-12-23T09:00",
-   "temp": 22.7,
-   "viento": 1.8,
-   "prob_lluvia": 23,
-   "lluvia_mm": 0.1
-  },
   {
    "hora": "2026-12-23T10:00",
    "temp": 24.0,
@@ -629,6 +622,13 @@
    "viento": 1.1,
    "prob_lluvia": 37,
    "lluvia_mm": 0.3
+  },
+  {
+   "hora": "2026-12-25T09:00",
+   "temp": 21.9,
+   "viento": 1.3,
+   "prob_lluvia": 47,
+   "lluvia_mm": 0.4
   }
  ],
  "fuente": "Modelos vía Open-Meteo (CC BY 4.0), pesos según historia vs SMN"
