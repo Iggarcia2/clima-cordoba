@@ -1,58 +1,10 @@
 {
  "lugar": "Córdoba (Aeropuerto)",
- "generado": "2026-12-25T22:08-03:00",
+ "generado": "2026-12-26T06:51-03:00",
  "dias": [
   {
-   "fecha": "2026-12-25",
-   "dias_de_anticipacion": 0,
-   "situacion": "tormenta_verano",
-   "situacion_texto": "Tormenta de verano (oct-mar, lluvia + mucha energía para tormentas)",
-   "tmax": 30.7,
-   "tmax_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "icon_seamless",
-    "gem_seamless",
-    "ukmo_seamless",
-    "meteofrance_seamless"
-   ],
-   "tmin": 19.8,
-   "tmin_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless",
-    "meteofrance_seamless"
-   ],
-   "viento": 3.2,
-   "viento_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless",
-    "cma_grapes_global"
-   ],
-   "prob_lluvia": 100,
-   "va_a_llover": true,
-   "lluvia_mm": 13.7,
-   "lluvia_modelos": [
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "ukmo_seamless",
-    "cma_grapes_global"
-   ]
-  },
-  {
    "fecha": "2026-12-26",
-   "dias_de_anticipacion": 1,
+   "dias_de_anticipacion": 0,
    "situacion": "lluvia",
    "situacion_texto": "Día de lluvia (la mayoría de los modelos da 2 mm o más)",
    "tmax": 26.8,
@@ -65,7 +17,7 @@
     "ukmo_seamless",
     "meteofrance_seamless"
    ],
-   "tmin": 17.5,
+   "tmin": 17.8,
    "tmin_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -76,7 +28,7 @@
     "ukmo_seamless",
     "meteofrance_seamless"
    ],
-   "viento": 4.6,
+   "viento": 4.9,
    "viento_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -89,7 +41,7 @@
    ],
    "prob_lluvia": 71,
    "va_a_llover": true,
-   "lluvia_mm": 2.4,
+   "lluvia_mm": 3.3,
    "lluvia_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -102,7 +54,7 @@
   },
   {
    "fecha": "2026-12-27",
-   "dias_de_anticipacion": 2,
+   "dias_de_anticipacion": 1,
    "situacion": "normal_calido",
    "situacion_texto": "Día común de la época cálida (oct-mar)",
    "tmax": 26.0,
@@ -114,7 +66,7 @@
     "ukmo_seamless",
     "meteofrance_seamless"
    ],
-   "tmin": 14.2,
+   "tmin": 13.9,
    "tmin_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -138,21 +90,24 @@
    ],
    "prob_lluvia": 0,
    "va_a_llover": false,
-   "lluvia_mm": 0.1,
+   "lluvia_mm": 0.0,
    "lluvia_modelos": [
+    "ecmwf_ifs025",
     "ecmwf_aifs025_single",
     "icon_seamless",
+    "gem_seamless",
     "jma_seamless",
     "ukmo_seamless",
-    "meteofrance_seamless"
+    "meteofrance_seamless",
+    "cma_grapes_global"
    ]
   },
   {
    "fecha": "2026-12-28",
-   "dias_de_anticipacion": 3,
+   "dias_de_anticipacion": 2,
    "situacion": "normal_calido",
    "situacion_texto": "Día común de la época cálida (oct-mar)",
-   "tmax": 28.4,
+   "tmax": 28.7,
    "tmax_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -187,6 +142,53 @@
    "va_a_llover": false,
    "lluvia_mm": 0.0,
    "lluvia_modelos": [
+    "ecmwf_aifs025_single",
+    "icon_seamless",
+    "jma_seamless",
+    "ukmo_seamless",
+    "meteofrance_seamless"
+   ]
+  },
+  {
+   "fecha": "2026-12-29",
+   "dias_de_anticipacion": 3,
+   "situacion": "normal_calido",
+   "situacion_texto": "Día común de la época cálida (oct-mar)",
+   "tmax": 31.9,
+   "tmax_modelos": [
+    "ecmwf_ifs025",
+    "ecmwf_aifs025_single",
+    "icon_seamless",
+    "gem_seamless",
+    "ukmo_seamless",
+    "meteofrance_seamless"
+   ],
+   "tmin": 16.6,
+   "tmin_modelos": [
+    "ecmwf_ifs025",
+    "ecmwf_aifs025_single",
+    "gfs_seamless",
+    "icon_seamless",
+    "gem_seamless",
+    "jma_seamless",
+    "ukmo_seamless",
+    "meteofrance_seamless"
+   ],
+   "viento": 3.7,
+   "viento_modelos": [
+    "ecmwf_ifs025",
+    "ecmwf_aifs025_single",
+    "gfs_seamless",
+    "icon_seamless",
+    "gem_seamless",
+    "jma_seamless",
+    "ukmo_seamless",
+    "cma_grapes_global"
+   ],
+   "prob_lluvia": 24,
+   "va_a_llover": false,
+   "lluvia_mm": 0.5,
+   "lluvia_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
     "gfs_seamless",
@@ -199,70 +201,17 @@
    ]
   },
   {
-   "fecha": "2026-12-29",
-   "dias_de_anticipacion": 4,
-   "situacion": "normal_calido",
-   "situacion_texto": "Día común de la época cálida (oct-mar)",
-   "tmax": 31.9,
-   "tmax_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "ukmo_seamless"
-   ],
-   "tmin": 16.6,
-   "tmin_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless"
-   ],
-   "viento": 3.5,
-   "viento_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless",
-    "cma_grapes_global"
-   ],
-   "prob_lluvia": 36,
-   "va_a_llover": true,
-   "lluvia_mm": 0.9,
-   "lluvia_modelos": [
-    "ecmwf_ifs025",
-    "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless",
-    "cma_grapes_global"
-   ]
-  },
-  {
    "fecha": "2026-12-30",
-   "dias_de_anticipacion": 5,
+   "dias_de_anticipacion": 4,
    "situacion": "tormenta_verano",
    "situacion_texto": "Tormenta de verano (oct-mar, lluvia + mucha energía para tormentas)",
-   "tmax": 27.6,
+   "tmax": 25.3,
    "tmax_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
-    "gfs_seamless",
-    "icon_seamless",
-    "gem_seamless",
-    "jma_seamless",
-    "ukmo_seamless"
+    "icon_seamless"
    ],
-   "tmin": 17.4,
+   "tmin": 16.4,
    "tmin_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -272,7 +221,7 @@
     "jma_seamless",
     "ukmo_seamless"
    ],
-   "viento": 4.7,
+   "viento": 5.2,
    "viento_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -280,26 +229,29 @@
     "icon_seamless",
     "gem_seamless",
     "jma_seamless",
-    "ukmo_seamless"
+    "ukmo_seamless",
+    "cma_grapes_global"
    ],
    "prob_lluvia": 100,
    "va_a_llover": true,
-   "lluvia_mm": 6.4,
+   "lluvia_mm": 7.6,
    "lluvia_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
+    "gfs_seamless",
     "icon_seamless",
     "gem_seamless",
     "jma_seamless",
-    "ukmo_seamless"
+    "ukmo_seamless",
+    "cma_grapes_global"
    ]
   },
   {
    "fecha": "2026-12-31",
-   "dias_de_anticipacion": 6,
+   "dias_de_anticipacion": 5,
    "situacion": "normal_calido",
    "situacion_texto": "Día común de la época cálida (oct-mar)",
-   "tmax": 25.9,
+   "tmax": 25.0,
    "tmax_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -309,7 +261,7 @@
     "jma_seamless",
     "ukmo_seamless"
    ],
-   "tmin": 13.1,
+   "tmin": 12.1,
    "tmin_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -319,7 +271,7 @@
     "jma_seamless",
     "ukmo_seamless"
    ],
-   "viento": 3.5,
+   "viento": 3.6,
    "viento_modelos": [
     "ecmwf_ifs025",
     "ecmwf_aifs025_single",
@@ -329,7 +281,7 @@
     "jma_seamless",
     "ukmo_seamless"
    ],
-   "prob_lluvia": 12,
+   "prob_lluvia": 13,
    "va_a_llover": false,
    "lluvia_mm": 0.3,
    "lluvia_modelos": [
@@ -345,338 +297,338 @@
  ],
  "horas": [
   {
-   "hora": "2026-12-25T22:00",
-   "temp": 22.4,
-   "viento": 4.0,
-   "prob_lluvia": 89,
-   "lluvia_mm": 2.7
-  },
-  {
-   "hora": "2026-12-25T23:00",
-   "temp": 21.2,
-   "viento": 6.0,
-   "prob_lluvia": 89,
-   "lluvia_mm": 2.5
-  },
-  {
-   "hora": "2026-12-26T00:00",
-   "temp": 21.3,
-   "viento": 6.1,
-   "prob_lluvia": 100,
-   "lluvia_mm": 1.6
-  },
-  {
-   "hora": "2026-12-26T01:00",
-   "temp": 20.5,
-   "viento": 6.7,
-   "prob_lluvia": 64,
-   "lluvia_mm": 0.4
-  },
-  {
-   "hora": "2026-12-26T02:00",
-   "temp": 19.5,
-   "viento": 6.5,
-   "prob_lluvia": 34,
-   "lluvia_mm": 0.2
-  },
-  {
-   "hora": "2026-12-26T03:00",
-   "temp": 18.8,
-   "viento": 6.2,
-   "prob_lluvia": 34,
-   "lluvia_mm": 0.2
-  },
-  {
-   "hora": "2026-12-26T04:00",
-   "temp": 18.2,
-   "viento": 5.4,
-   "prob_lluvia": 0,
-   "lluvia_mm": 0.0
-  },
-  {
-   "hora": "2026-12-26T05:00",
-   "temp": 17.8,
-   "viento": 4.9,
-   "prob_lluvia": 0,
-   "lluvia_mm": 0.0
-  },
-  {
    "hora": "2026-12-26T06:00",
-   "temp": 17.6,
-   "viento": 4.6,
+   "temp": 18.1,
+   "viento": 4.7,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T07:00",
-   "temp": 17.6,
-   "viento": 4.8,
+   "temp": 18.2,
+   "viento": 4.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T08:00",
-   "temp": 18.5,
-   "viento": 5.4,
+   "temp": 18.8,
+   "viento": 5.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T09:00",
    "temp": 19.8,
-   "viento": 5.7,
+   "viento": 6.1,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T10:00",
    "temp": 21.0,
-   "viento": 5.5,
+   "viento": 5.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T11:00",
    "temp": 22.4,
-   "viento": 4.9,
+   "viento": 5.3,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T12:00",
    "temp": 23.7,
-   "viento": 4.2,
+   "viento": 4.6,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T13:00",
-   "temp": 24.9,
-   "viento": 3.6,
+   "temp": 25.0,
+   "viento": 3.8,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T14:00",
-   "temp": 26.0,
-   "viento": 3.0,
+   "temp": 26.1,
+   "viento": 3.2,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T15:00",
    "temp": 26.7,
-   "viento": 2.7,
+   "viento": 3.0,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T16:00",
    "temp": 26.8,
-   "viento": 2.7,
+   "viento": 2.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T17:00",
    "temp": 26.4,
-   "viento": 2.8,
+   "viento": 2.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T18:00",
-   "temp": 25.5,
-   "viento": 2.8,
+   "temp": 25.6,
+   "viento": 3.0,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T19:00",
-   "temp": 24.1,
-   "viento": 2.5,
+   "temp": 24.3,
+   "viento": 2.7,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T20:00",
-   "temp": 22.0,
+   "temp": 22.2,
    "viento": 2.0,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T21:00",
-   "temp": 19.9,
+   "temp": 20.2,
    "viento": 1.5,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T22:00",
-   "temp": 18.6,
-   "viento": 1.2,
+   "temp": 18.9,
+   "viento": 1.4,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-26T23:00",
-   "temp": 17.5,
-   "viento": 1.3,
+   "temp": 17.8,
+   "viento": 1.5,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T00:00",
-   "temp": 16.3,
-   "viento": 1.5,
+   "temp": 16.7,
+   "viento": 1.6,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T01:00",
-   "temp": 15.4,
-   "viento": 1.5,
+   "temp": 15.7,
+   "viento": 1.6,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T02:00",
-   "temp": 14.9,
-   "viento": 1.5,
+   "temp": 15.0,
+   "viento": 1.6,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T03:00",
    "temp": 14.6,
-   "viento": 1.5,
+   "viento": 1.6,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T04:00",
-   "temp": 14.3,
+   "temp": 14.2,
    "viento": 1.4,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T05:00",
-   "temp": 14.2,
-   "viento": 1.3,
+   "temp": 13.9,
+   "viento": 1.2,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T06:00",
-   "temp": 14.4,
-   "viento": 1.1,
+   "temp": 13.9,
+   "viento": 1.0,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T07:00",
-   "temp": 15.5,
-   "viento": 1.1,
+   "temp": 15.4,
+   "viento": 1.2,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T08:00",
-   "temp": 17.8,
+   "temp": 17.7,
    "viento": 1.0,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T09:00",
-   "temp": 20.1,
-   "viento": 1.1,
+   "temp": 20.3,
+   "viento": 1.3,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T10:00",
-   "temp": 21.7,
-   "viento": 1.6,
+   "temp": 21.8,
+   "viento": 1.5,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T11:00",
-   "temp": 22.8,
+   "temp": 23.1,
    "viento": 2.2,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T12:00",
-   "temp": 23.8,
-   "viento": 2.6,
+   "temp": 24.0,
+   "viento": 2.5,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T13:00",
-   "temp": 24.8,
-   "viento": 2.8,
+   "temp": 24.9,
+   "viento": 2.9,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T14:00",
-   "temp": 25.5,
-   "viento": 2.8,
+   "temp": 25.6,
+   "viento": 3.2,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T15:00",
    "temp": 26.0,
-   "viento": 2.7,
+   "viento": 3.3,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T16:00",
-   "temp": 25.9,
-   "viento": 3.0,
+   "temp": 26.0,
+   "viento": 3.4,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T17:00",
-   "temp": 25.4,
-   "viento": 3.4,
-   "prob_lluvia": 14,
+   "temp": 25.5,
+   "viento": 3.6,
+   "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T18:00",
    "temp": 24.5,
-   "viento": 3.4,
+   "viento": 3.3,
    "prob_lluvia": 14,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T19:00",
-   "temp": 23.1,
-   "viento": 3.2,
+   "temp": 23.2,
+   "viento": 2.8,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T20:00",
-   "temp": 21.3,
-   "viento": 2.4,
+   "temp": 21.4,
+   "viento": 2.3,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   },
   {
    "hora": "2026-12-27T21:00",
    "temp": 19.6,
-   "viento": 2.2,
+   "viento": 1.9,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-27T22:00",
+   "temp": 18.2,
+   "viento": 1.8,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-27T23:00",
+   "temp": 17.1,
+   "viento": 2.0,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T00:00",
+   "temp": 16.0,
+   "viento": 2.0,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T01:00",
+   "temp": 15.4,
+   "viento": 1.9,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T02:00",
+   "temp": 15.0,
+   "viento": 1.9,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T03:00",
+   "temp": 14.7,
+   "viento": 1.9,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T04:00",
+   "temp": 14.4,
+   "viento": 2.0,
+   "prob_lluvia": 0,
+   "lluvia_mm": 0.0
+  },
+  {
+   "hora": "2026-12-28T05:00",
+   "temp": 14.3,
+   "viento": 2.1,
    "prob_lluvia": 0,
    "lluvia_mm": 0.0
   }
